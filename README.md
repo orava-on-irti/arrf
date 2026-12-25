@@ -1,6 +1,22 @@
-# ARRF!
+<p align="center">
+  <img src="assets/arrf-logo.svg" width="72" height="72" alt="The ARRF! logo: the head of a tan dog with brown ears hanging down, above a red tie.">
+</p>
 
-**Agent Roles Rule, a framework.** Roles for the AI agents that work on your project for days on end, and one Director that leads them.
+<h1 align="center">ARRF!</h1>
+
+<p align="center">
+  <b>Agent Roles Rule, a framework.</b> Roles for the AI agents that work on your project for days on end, and one Director that leads them.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-1f6f78" alt="Licence: MIT"></a>
+  <a href="VERSION"><img src="https://img.shields.io/badge/version-0.1.0-1f6f78" alt="Version: 0.1.0"></a>
+  <img src="https://img.shields.io/badge/python-3.7%2B-1f6f78" alt="Python: 3.7 or later">
+</p>
+
+<p align="center">
+  <img src="assets/director-dog-hero.svg" width="100%" alt="The Director Dog rides a bicycle. A tan dog in a white shirt collar and a red tie pedals a teal bicycle to the right, with no paw on the handlebars: one paw holds a notepad and the other writes on it with a pen. The tie and one ear fly back in the wind. Small type in the corner reads: draw a dog in a tie riding a bicycle, holding a notepad and a pen.">
+</p>
 
 > Are you bored of answering stupid questions and fighting with the agent to keep the goals aligned to your vision?
 >

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+  <title>The Director dog as a head and a tie</title>
+  <!-- ears -->
+  <path d="M17 7 C8 7 3 16 4 27 C5 34 11 36 14 31 C16 26 15 17 20 10 Z" fill="#8f5a2b"/>
+  <path d="M47 7 C56 7 61 16 60 27 C59 34 53 36 50 31 C48 26 49 17 44 10 Z" fill="#8f5a2b"/>
+  <!-- head -->
+  <path d="M14 20 C14 9 22 4 32 4 C42 4 50 9 50 20 C50 31 44 39 32 39 C20 39 14 31 14 20 Z" fill="#d39a55"/>
+  <!-- muzzle, nose, eyes -->
+  <ellipse cx="32" cy="29" rx="10" ry="8.500" fill="#f3dfc0"/>
+  <ellipse cx="32" cy="26.500" rx="4.500" ry="3.400" fill="#2a2420"/>
+  <circle cx="24.500" cy="17.500" r="2.700" fill="#2a2420"/>
+  <circle cx="39.500" cy="17.500" r="2.700" fill="#2a2420"/>
+  <!-- tie: knot and blade -->
+  <path d="M25.500 39 L38.500 39 L36 46 L28 46 Z" fill="#b02a21"/>
+  <path d="M28 46 L36 46 L43 56 L32 63.500 L21 56 Z" fill="#d5392d"/>
+</svg>

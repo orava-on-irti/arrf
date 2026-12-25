@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 340" width="830" height="340" role="img" aria-labelledby="t d">
+  <title id="t">The Director dog rides a bicycle, holding a notepad and a pen</title>
+  <desc id="d">A dog in a shirt collar and a red tie rides a bicycle to the right with no paw on the handlebars. One paw holds a notepad, the other writes on it with a pen. The tie and one ear fly back in the wind.</desc>
+
+  <!-- the card: carries its own ground so that the picture reads on a white page and on a dark one -->
+  <rect x="1" y="1" width="828" height="338" rx="16" fill="#fbf4e6" stroke="#e6dcc6" stroke-width="2"/>
+
+  <!-- ground and speed lines -->
+  <path d="M60 316 H770" stroke="#cdbf9f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M96 316 h34 M690 316 h46" stroke="#fbf4e6" stroke-width="5"/>
+  <g stroke="#cdbf9f" stroke-width="4" stroke-linecap="round">
+    <path d="M150 150 H250"/>
+    <path d="M110 198 H236"/>
+    <path d="M170 246 H244"/>
+  </g>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- far crank, far pedal, far leg, far arm -->
+    <path d="M388 266 L374 246" stroke="#2a2420" stroke-width="5" fill="none"/>
+    <path d="M364 245 H386" stroke="#2a2420" stroke-width="7" fill="none"/>
+    <path d="M380 166 L404 206 L378 240" stroke="#2a2420" stroke-width="20" fill="none"/>
+    <path d="M380 166 L404 206 L378 240" stroke="#b57f3f" stroke-width="14" fill="none"/>
+    <path d="M406 108 L436 140 L462 132" stroke="#2a2420" stroke-width="17" fill="none"/>
+    <path d="M406 108 L436 140 L462 132" stroke="#b57f3f" stroke-width="11" fill="none"/>
+
+    <!-- wheels -->
+    <g fill="none">
+      <g stroke="#a89f90" stroke-width="1.5">
+        <path d="M318 214 V310 M270 262 H366 M284 228 L352 296 M352 228 L284 296"/>
+        <path d="M474 214 V310 M426 262 H522 M440 228 L508 296 M508 228 L440 296"/>
+      </g>
+      <circle cx="318" cy="262" r="50" stroke="#2a2420" stroke-width="7"/>
+      <circle cx="474" cy="262" r="50" stroke="#2a2420" stroke-width="7"/>
+    </g>
+
+    <!-- frame -->
+    <g fill="none" stroke="#1f6f78" stroke-width="7">
+      <path d="M318 262 L388 266 L370 182 Z"/>
+      <path d="M370 182 L454 180"/>
+      <path d="M388 266 L457 193"/>
+      <path d="M452 170 L458 196 Q466 232 474 262"/>
+      <path d="M367 184 L364 170"/>
+      <path d="M452 172 L449 154"/>
+    </g>
+    <circle cx="318" cy="262" r="5" fill="#2a2420"/>
+    <circle cx="474" cy="262" r="5" fill="#2a2420"/>
+
+    <!-- handlebars, free of paws -->
+    <path d="M438 155 L464 151" stroke="#2a2420" stroke-width="7" fill="none"/>
+    <path d="M461 151.500 L468 150.500" stroke="#1f6f78" stroke-width="9" fill="none"/>
+
+    <!-- saddle -->
+    <path d="M346 168 Q372 160 400 168 Q386 178 362 176 Q350 175 346 168 Z" fill="#2a2420" stroke="#2a2420" stroke-width="3"/>
+
+    <!-- chainring, near crank and pedal -->
+    <circle cx="388" cy="266" r="13" fill="#fbf4e6" stroke="#2a2420" stroke-width="4"/>
+    <path d="M388 266 L402 286" stroke="#2a2420" stroke-width="5" fill="none"/>
+    <path d="M392 288 H414" stroke="#2a2420" stroke-width="7" fill="none"/>
+
+    <!-- tail -->
+    <path d="M358 158 C342 160 326 152 322 134" stroke="#2a2420" stroke-width="15" fill="none"/>
+    <path d="M358 158 C342 160 326 152 322 134" stroke="#d39a55" stroke-width="9" fill="none"/>
+
+    <!-- body -->
+    <path d="M354 164 C344 134 362 100 386 82 L416 92 C424 116 420 142 408 160 C396 172 366 174 354 164 Z" fill="#d39a55" stroke="#2a2420" stroke-width="3"/>
+
+    <!-- near leg, on the pedal -->
+    <path d="M378 162 L414 208 L403 280" stroke="#2a2420" stroke-width="21" fill="none"/>
+    <path d="M378 162 L414 208 L403 280" stroke="#d39a55" stroke-width="15" fill="none"/>
+
+    <!-- tie, flying back over the shoulder -->
+    <path d="M401 93 C390 93 376 89 360 93 C348 96 340 93 331 88 L314 101 L329 113 C340 114 350 112 361 107 C374 102 390 102 402 101 Z" fill="#c9372c" stroke="#2a2420" stroke-width="3"/>
+    <path d="M352 96 L358 107 M338 93 L345 111" stroke="#8f2019" stroke-width="3" fill="none"/>
+
+    <!-- head -->
+    <path d="M400 36 C380 28 352 38 344 60 C364 66 390 62 404 50 Z" fill="#7b4a22" stroke="#2a2420" stroke-width="3"/>
+    <path d="M388 58 C388 38 402 26 418 26 C432 26 442 34 446 46 L468 52 C478 56 478 72 468 76 L440 84 C420 92 388 84 388 58 Z" fill="#d39a55" stroke="#2a2420" stroke-width="3"/>
+    <path d="M444 58 L468 54 C476 58 476 70 468 74 L440 82 C436 74 438 64 444 58 Z" fill="#f3dfc0" stroke="none"/>
+    <ellipse cx="471" cy="58" rx="6.500" ry="5.500" fill="#2a2420"/>
+    <path d="M446 76 C454 78 462 76 468 72" stroke="#2a2420" stroke-width="2.500" fill="none"/>
+    <circle cx="427" cy="50" r="3.600" fill="#2a2420"/>
+    <path d="M419 40 L434 41" stroke="#2a2420" stroke-width="2.500" fill="none"/>
+
+    <!-- collar and knot -->
+    <path d="M392 80 L420 90 L412 103 L402 94 L394 96 Z" fill="#ffffff" stroke="#2a2420" stroke-width="3"/>
+    <path d="M399 91 L408 94 L407 104 L398 101 Z" fill="#c9372c" stroke="#2a2420" stroke-width="2.500"/>
+
+    <!-- notepad -->
+    <path d="M452 94 L482 88 L488 128 L458 134 Z" fill="#ffffff" stroke="#2a2420" stroke-width="3"/>
+    <path d="M454 100 L484 94" stroke="#2a2420" stroke-width="4" fill="none"/>
+    <g stroke="#9aa3ad" stroke-width="2" fill="none">
+      <path d="M460 109 L479 105"/>
+      <path d="M461 116 L480 112"/>
+      <path d="M462 123 L474 120.500"/>
+    </g>
+
+    <!-- near arm with the pen -->
+    <path d="M400 108 L420 138 L446 124" stroke="#2a2420" stroke-width="18" fill="none"/>
+    <path d="M400 108 L420 138 L446 124" stroke="#d39a55" stroke-width="12" fill="none"/>
+    <path d="M440 134 L463 108" stroke="#2a2420" stroke-width="6" fill="none"/>
+    <path d="M441 133 L460 111.500" stroke="#2c4a8a" stroke-width="3" fill="none"/>
+  </g>
+
+  <!-- the nod, in words -->
+  <text font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8a7f6a"><tspan x="30" y="30">&gt; draw a dog in a tie riding a bicycle,</tspan><tspan x="30" dy="16">  holding a notepad and a pen</tspan></text>
+</svg>

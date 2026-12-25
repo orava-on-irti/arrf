@@ -29,7 +29,7 @@ Only the main conversation of a session speaks for its role. A subagent holds a 
 - **A task is held as `roles/holding-a-task.md` says.**
 - **A session settles alone** what can be undone and lies inside the rulings and its task.
 - **A question is answered from the project's files first**, and only then by asking. Whom a session asks about its own work, the owner or the Director, is a standing answer on the sheet. A question that touches another session's work goes to the Director.
-- **A session that asks the Director** sends its own recommendation and goes on with what does not hang on the answer.
+- **A session under a Director does not wait on the owner.** Its question goes to the Director, or to whom the sheet names, with its own recommendation and what it will do if no answer comes. Meanwhile it goes on with all that does not hang on the answer, and where a thing can be undone, by its own best reading.
 - **A steer from the Director is a proposal and not an order.** What reply it is owed is a standing answer on the sheet. A session that disputes a steer sends one paragraph of evidence. Where that does not settle it, both cases go to the owner. What the writer of a task changes in the task is not a steer, and it holds.
 - **A message to a session is a few lines**, and its first line says what it is about. Each message costs the receiver a turn, so news that can wait, waits.
 - **The owner's words that reach it through another session** let it stop, wait, or do what it could have decided alone. What needs the owner's yes needs it at first hand.
