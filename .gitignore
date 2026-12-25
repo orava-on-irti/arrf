@@ -1,0 +1,8 @@
+# The Director's working state: the board and its journal. Live, private, read by every working copy.
+.director/
+
+# Reading kept beside the working copy while the framework is developed. Not for publication.
+references/
+
+# The Director's Reports on the framework's own development. They hold their owner's words and stay local.
+reports/
