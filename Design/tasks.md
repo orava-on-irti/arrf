@@ -183,4 +183,6 @@ The rules hold in any list, by the list's own means: one holder, the take before
 
 A project whose work is done on several machines, or by people outside its sessions, is better served by such a list, since the roster is read only on the machine that holds it.
 
+This part is written and not tried: no project has yet kept its work in such a list with the framework.
+
 A project changes its list on the owner's word. Each task that has not ended is carried to the new list under its own name before the old list stops, and the ended tasks stay where they are. A task stands in one list, and a project never keeps the same task in two.

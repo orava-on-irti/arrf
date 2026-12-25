@@ -10,7 +10,7 @@
 
 It wears a tie. It herds your agents, keeps your goal in your own words, and barks only when something is yours to decide. When you come back, one report is waiting. You answer `1B`, and off it goes again.
 
-Plainly: ARRF! is a folder of text files that an agent session reads when it starts. Six role files, five still drafts, the designs they name, and three small tools, which need Python 3 and git. Version 0.1.0, a first showing, free under the MIT licence: what it buys you is not measured yet.
+Plainly: ARRF! is a folder of text files that an agent session reads when it starts. Six role files, five still drafts, the designs they name, and three small tools, which need Python 3.7 and git. Version 0.1.0, a first showing, free under the MIT licence: what it buys you is not measured yet.
 
 Whatever this page says a role does, its file tells it to; whether it does is what gets measured. What nobody has tried stands in square brackets.
 
@@ -101,7 +101,87 @@ Where it grew: five projects, each with a Director leading a team of five to ten
 
 ## Take it for a walk
 
-This folder is the skill. Copy it, named `arrf`, to where your harness looks for skills, f.ex. `.claude/skills/arrf` in a project that Claude Code works in, and type `/arrf` in your project's main session.
+This folder is the skill. Put it, named `arrf`, where your harness looks for skills, and start it by name in your project's main session. By each harness's pages; the last block covers fetching it:
+
+<details>
+<summary><b>Claude Code</b> tried</summary>
+
+Put the folder at `.claude/skills/arrf` in your project and type `/arrf`. By its pages the Code tab of Claude's desktop app is Claude Code.
+
+Tried: a headless session in a test project, on 0.1.0's files but for this page and one line of `SKILL.md`, took the Director's role, wrote nothing and asked its first question. By its page the key `disable-model-invocation` keeps the skill from loading unasked, into a subagent, or as a session-scoped scheduled task's prompt.
+
+</details>
+
+<details>
+<summary><b>Codex</b> <code>[not tried yet]</code></summary>
+
+Put the folder at `.agents/skills/arrf` in your project; its page lists no `.claude/skills`. In its command line or editor extension run `/skills` or type `$arrf`; in ChatGPT, by its page, type `@`.
+
+By its page, not tried: its default sandbox keeps `.git` read-only, where the setup writes after your yes (`.git/info/exclude`) and commits land.
+
+Its page does not name `disable-model-invocation`. `SKILL.md` tells a session reading it unasked to take no role and ask you.
+
+</details>
+
+<details>
+<summary><b>OpenCode</b> <code>[not tried yet]</code></summary>
+
+Put the folder at `.opencode/skills/arrf` in your project; its page also lists `.claude/skills` and `.agents/skills`. Type `@arrf` in your prompt: by its page the skill's id is the folder's name.
+
+By its page `disable-model-invocation` hides the skill from the model's list, and it still loads by its id.
+
+</details>
+
+<details>
+<summary><b>Cursor</b> <code>[not tried yet]</code></summary>
+
+Put the folder at `.cursor/skills/arrf` or `.agents/skills/arrf` in your project. Type `/` in Agent chat and search for `arrf`. Its page now names the product "Grok Build".
+
+By its page a skill typed this way "attaches to one message"; whether the Director's role outlasts that message is not tried. Its page documents `disable-model-invocation`. By its page it takes skills from a GitHub repository only inside a plugin, which this folder is not: copy by hand.
+
+</details>
+
+<details>
+<summary><b>GitHub Copilot CLI</b> <code>[not tried yet]</code></summary>
+
+Put the folder at `.github/skills/arrf` in your project; its page also lists `.claude/skills` and `.agents/skills`, and says the places depend on the surface. Type `/arrf` in your prompt.
+
+Its page documents `disable-model-invocation` for the command line. Copy by hand: GitHub's installer, `gh skill install`, is not tried on a `SKILL.md` at a repository's root, and by its page writes into the skill's file.
+
+</details>
+
+<details>
+<summary><b>Hermes Agent</b> <code>[not tried yet]</code></summary>
+
+Put the folder at `.hermes/skills/arrf` or `.agents/skills/arrf` in a project that is a git checkout, run `hermes skills trust`, and type `/arrf`.
+
+Copy by hand: by its page its install from GitHub brings `SKILL.md` and files under a few named subfolders, which would leave `roles/`, `Design/` and `tools/` behind. Its page does not name `disable-model-invocation`, nor say whether a folder copied by hand is read whole.
+
+</details>
+
+<details>
+<summary><b>OpenClaw</b> <code>[not tried yet]</code></summary>
+
+Put the folder at `skills/arrf` or `.agents/skills/arrf` in its workspace, its own agent's folder; whether that can be your project was not read. Type `/skill arrf`.
+
+Copy by hand: its page installs from a git repository with `SKILL.md` at the root, as here, and does not say what else comes along. It documents `disable-model-invocation`, and says: "It does not load skills from a parent repository."
+
+</details>
+
+<details>
+<summary><b>Fetching it, and taking it out again</b></summary>
+
+`git clone https://github.com/orava-on-irti/arrf <place>/arrf`, or download the archive, unpack it and name the folder `arrf`. By their pages, `[not tried yet]`, all here but Claude Code list `.agents/skills/arrf`, OpenClaw in its workspace.
+
+A clone inside your project is a repository inside a repository: `git add` warns and records no file, and clones of your project lack its files. To have it travel along, copy it without its `.git` folder, `[not tried yet]`.
+
+To take it out `[not tried yet]`, delete the folder. Behind stay, for you to delete: the Director's folder `.director/`, the reports in `reports/`, their lines in `.git/info/exclude`, a line in your rules file; and, where made, `tasks/`, the rules file itself, a scheduled wake-up, and sessions' branches and working copies. First copy `.director/rulings.md`: it may be the only record of your decisions. What sessions committed stays in your history.
+
+The tools need Python 3.7 or later, their tests git 2.28 or later; run so far on 3.13 and 2.45 only. Type `python3` where there is no `python`.
+
+</details>
+
+Not a fit yet, by their pages, `[not tried yet]`: a web chat, without project folder or git; a session in the cloud or on another machine, whose clone lacks the Director's folder; a harness with no start by name, f.ex. Gemini CLI.
 
 Easier still, `[not tried yet]`: drop this line to your agent.
 
@@ -109,15 +189,14 @@ Easier still, `[not tried yet]`: drop this line to your agent.
 Install this skill for me and start as the Director: https://github.com/orava-on-irti/arrf
 ```
 
-It is at `github.com/orava-on-irti/arrf`; the shortest role file is [`roles/maker.md`](roles/maker.md). Commits named on this page are from the working history, which is not published.
+The shortest role file is [`roles/maker.md`](roles/maker.md). Commits named on this page are from the unpublished working history.
 
 Tried, in empty test projects only:
 
-- **`/arrf` typed in a headless Claude Code session,** on the files of 0.1.0 but for this page: it took the Director's role, wrote nothing and asked its first question.
 - **Two subagents, owners away or silent,** at `7ab4af6` and one mend later: each set itself up and left the work undone.
 - **A third subagent, its owner silent,** on a draft since merged, `501d078`: it built its tool on its own branch and listed each guess.
 
-`[Not tried yet]`: `/arrf reviewer` for another role in its own session, `/arrf` where a Director stands, a skills folder outside the project.
+`[Not tried yet]`: `/arrf reviewer` for another role, `/arrf` where a Director stands, a skills folder outside the project.
 
 What it does first, from [`roles/director/setup.md`](roles/director/setup.md):
 

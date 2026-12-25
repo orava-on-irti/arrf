@@ -22,6 +22,6 @@ What the owner wrote after the skill's name says which role is taken.
    2. Where no sheet stands, the session says so and asks whether to go on without a Director. On a yes the owner stands in the Director's place, and the session makes no folder of the Director's.
 3. **One word that is no role's name.** The session asks the owner which role is meant, and lists the role files.
 
-A tool is run from the project's main checkout by its path in this folder, f.ex. `python <this folder>/tools/check.py`. Each tool's help text says what it takes.
+A tool is run from the project's main checkout by its path in this folder, f.ex. `python <this folder>/tools/check.py`, or with `python3` where the machine has no command `python`. Each tool's help text says what it takes.
 
 The role files rule from here on. Where this file and a role file differ, the role file holds.
