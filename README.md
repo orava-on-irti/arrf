@@ -10,7 +10,7 @@
 
 It wears a tie. It herds your agents, keeps your goal in your own words, and barks only when something is yours to decide. When you come back, one report is waiting. You answer `1B`, and off it goes again.
 
-Plainly: ARRF! is a folder of text files that an agent session reads when it starts. Six role files, five still drafts (the shortest is [`roles/maker.md`](roles/maker.md)), the designs they name, and three small tools, which need Python 3 and git. Version 0.1.0, a first showing: what it buys you is not measured yet.
+Plainly: ARRF! is a folder of text files that an agent session reads when it starts. Six role files, five still drafts, the designs they name, and three small tools, which need Python 3 and git. Version 0.1.0, a first showing, free under the MIT licence: what it buys you is not measured yet.
 
 Whatever this page says a role does, its file tells it to; whether it does is what gets measured. What nobody has tried stands in square brackets.
 
@@ -77,7 +77,7 @@ A dog that barks at everything gets ignored. This one sorts first.
 
 By default every call waits for you; whatever you allow, a choice that cannot be undone always waits.
 
-## What you would be paying for
+## What it eats, in tokens
 
 | Sound familiar? | What it takes off your hands | Tokens at each start, about |
 |---|---|---|
@@ -103,7 +103,13 @@ Where it grew: five projects, each with a Director leading a team of five to ten
 
 This folder is the skill. Copy it, named `arrf`, to where your harness looks for skills, f.ex. `.claude/skills/arrf` in a project that Claude Code works in, and type `/arrf` in your project's main session.
 
-It is at `github.com/orava-on-irti/arrf`, under the MIT licence. Commits named on this page are from the working history, which is not published.
+Easier still, `[not tried yet]`: drop this line to your agent.
+
+```
+Install this skill for me and start as the Director: https://github.com/orava-on-irti/arrf
+```
+
+It is at `github.com/orava-on-irti/arrf`; the shortest role file is [`roles/maker.md`](roles/maker.md). Commits named on this page are from the working history, which is not published.
 
 Tried, in empty test projects only:
 
