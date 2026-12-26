@@ -11,7 +11,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-1f6f78" alt="Licence: MIT"></a>
   <a href="VERSION"><img src="https://img.shields.io/badge/version-0.1.0-1f6f78" alt="Version: 0.1.0"></a>
-  <img src="https://img.shields.io/badge/python-3.7%2B-1f6f78" alt="Python: 3.7 or later">
+  <img src="https://img.shields.io/badge/python-optional-1f6f78" alt="Python: optional">
 </p>
 
 <p align="center">
@@ -24,31 +24,36 @@
 
 It wears a tie. It herds your agents, keeps your goal in your own words, and barks only when something is yours to decide. When you come back, one report is waiting. You answer `1B`, and off it goes again.
 
-Plainly: ARRF! is a folder of text files that an agent session reads when it starts, and what this page says a role does is what its file tells it to do. Six role files, the designs they name, and three small tools, which need Python 3.7 and git. Version 0.1.0, a first showing, free under the MIT licence.
+Plainly: ARRF! is a folder of text files that an agent session reads as it works: a file for each role, and a few optional small tools. Version 0.1.0, free under the MIT licence.
 
-It grew out of five projects, each with a Director leading a team of five to ten roles that the project wrote for itself. One of those projects, on roles of its own, can work for a full week with little input from its owner.
+It grew out of five projects, each with a Director leading a team of five to ten roles that the project wrote for itself. One of them can work for a full week with little input from its owner, on its own roles and not the ones here.
 
-It needs a harness with several sessions on one project that read files and run commands. To work while you are away: your machine on, and something that wakes it.
+What you get:
 
-In your project the files set up a small task system that you may swap for your own, a board that holds where the project stands between sessions, a record of your decisions in your words, and the report.
+- **Your goal, in your words.** Every piece of work is held against it.
+- **Work that goes on without you.** Each guess is marked, yours to overturn.
+- **One report when you return.** Like the one below, with questions only when really needed.
+- **All work in one table.** Who holds it, how far it is, what it waits on.
+- **A role for each kind of work.** Each keeps what it learned in your project, and the Director proposes more when the project needs them.
+- **A memory in files.** It outlasts every session.
 
-At the start, ask the Director what it is good for, and it shows you your own project, as far as it can by then: the work as linked tasks, what waits on you, your goal and how near it is.
+The [full list](#every-trick-it-knows) is at the end of the page.
 
 ## What it fetched while you were away
 
-*An example: project and figures are made up; task links open the blank task form. The form is real, from [`Design/directors-report.md`](Design/directors-report.md), cut short.*
+*The project is made up, the layout is the real one.*
 
-> **On course: the test build is ready, and one answer is yours**
+> **Slipping: the test build is ready with 31 of 40 pages, and one answer is yours**
 >
 > **Where things stand**
 >
 > **Goal:** "A mushroom guide. Nobody is hurt by trusting it."\
-> **Measure:** 31 of 40 species pages checked against two sources, 0 at the start. The last report said 40.
+> **Measure:** 31 of 40 species pages checked against two sources, 0 at the start. The last report said 40: see the correction.
 >
 > | Task | Held by | Open points | Waits on |
 > |---|---|---|---|
-> | [species-pages](templates/task.md) | Maker | 1 | nothing |
-> | [test-build](templates/task.md) | Maker | 1 | call 1 |
+> | species-pages | Maker | 1 | nothing |
+> | test-build | Maker | 1 | call 1 |
 >
 > **Needs you**
 >
@@ -61,19 +66,21 @@ At the start, ask the Director what it is good for, and it shows you your own pr
 >
 > **I recommend B.** Your testers start today, and the nine pages follow as each is checked.\
 > **Against it:** your testers asked for all 40.\
-> **Cannot be undone:** nothing.\
+> **Cannot be undone:** the build, once your testers have it.\
 > **If you don't answer:** the build waits.
 >
 > **Answer by pasting** `1A` or `1B`. "Later" is an answer.
 >
 > **New since the last report**
 >
-> - **Correction:** I told you all 40 pages were checked. True is 31: the reviewer found nine with one source. For you it changes call 1.
+> - **Correction:** I told you all 40 pages were checked. The true number is 31: the reviewer found nine with one source. For you it changes call 1.
 >
 > **Decided without you, yours to overturn**
 >
 > - Where the app is not sure which mushroom it sees, it gives no guess. Your goal decides it.
->
+
+After your answer, the Director adds:
+
 > **Answer**
 >
 > - **1:** `1B`, 09:52. Written to the decision record.
@@ -84,115 +91,227 @@ A dog that barks at everything gets ignored. This one sorts first.
 
 | Barks for | Does not bark for |
 |---|---|
-| Your goal, and what it is measured by | A question that your project's files answer |
-| A rule added, narrowed or retired, unless a rule of yours says how | What your goal's own words decide. It decides, and tells you on the next report |
+| Your goal, and what it is measured by | A question that your project's files already answer |
+| A rule added, narrowed or retired | What your goal's own words decide. It decides, and tells you on the next report |
 | What is hard to undo. A merge or a push, unless you gave a standing permission | What can be undone inside what you already ruled. The session that owns the work settles it |
 | What narrows the work, such as shipping less than planned | A question you passed over, until something about it changes |
 
 By default every call waits for you; whatever you allow, a choice that cannot be undone always waits.
 
+## What it does first
+
+1. **It reads your project and shows you what it found, before it asks anything.** On one screen: what the project is, your goal as your files hold it, and what work is open.
+2. **Then it asks, one question at a time:** is this your goal, what stays yours alone to decide, and what do you keep having to repeat? With the second comes a short numbered list of what it could do without asking each time: answer "all" or the numbers you allow, and nothing else counts as a yes.
+3. **With you there, it writes nothing before your yes to the goal; if you leave, it starts anyway and leaves your own branch as it was.** Say so when you leave: not every agent has a timer that lets it notice. After your yes it makes its one folder, and no other file of yours changes without a yes. Left alone, it makes that folder and works on the goal as it read it, on a branch or, without git, in a folder of its own. Nothing leaves your project.
+
+Then ask it what it is good for: it shows you on your own project.
+
+**Only a small wish, and no Director yet?** Type it after the name, as in `/arrf find the broken links in my notes`. You get that one thing, beside your own files until you say yes, and nothing is set up: no board, no team, no questions about goals.
+
+ARRF itself sends nothing anywhere, and your agent's permission prompts work as before. The Director asks before it starts another role's session, unless you allowed that once for all. By starting ARRF you ask for its short checks by a fresh agent. The Auditor judges the Director's work too, so only you start it.
+
+## What changes in your project
+
+```
+your-project/
+  .arrf/                  private, kept out of your git
+    roles/
+      director/           its board, your decisions, who does what
+      <role>/             what each role learned and made here, and any role made for this project
+    reports/              its reports to you
+  tasks/                  shared in git, only on your yes
+  CLAUDE.md or AGENTS.md  one line, on your yes: this project has a Director
+```
+
+`.arrf/` is in this copy alone: your git does not back it up, and no file of yours changes to keep it out.
+
+**Nothing to install but ARRF itself.** Python and git are [optional](Design/without-python-or-git.md). Without Python the Director counts on its paws. Without git, may the Lord have mercy on your soul.
+
+**[Easy to take out](Design/taking-arrf-out.md):**
+
+1. Tell the Director: it stops its sessions and what wakes it, and on your yes takes its line out of your rules file.
+2. Move `.arrf/` out of your project, whole. It keeps all its records together, and you delete it when you like.
+3. Delete the folder `arrf` that the setup made, unless another project uses it, and commit if your git held it.
+
+`tasks/` and what sessions committed stay yours, their branches too.
+
 ## What it eats, in tokens
+
+> [!WARNING]
+> **The Director keeps the work going, also while you are away, and that can eat your token budget quickly.** Every session it starts spends tokens of its own. Before you leave, tell it your limits, such as how many sessions may run at once and when to stop. It keeps an eye on the budget where your agent's tools show it. Say "hold" and it hands out no more work.
 
 | Sound familiar? | What it takes off your hands | Tokens at each start, about |
 |---|---|---|
-| Bored of answering stupid questions? **Meet the Director!** | Guards your goal in your own words, brings you what is yours to decide, and writes the report | 13,000, the first 21,000 |
-| "Done!", and it was half of it? **Meet the Maker!** | Makes one decided thing, and never hands back a part as the whole | 9,000 |
-| Are you the only one who ever checks? **Meet the Reviewer!** | Reads one finished piece of work against its task, before anything is built on it | 9,000 |
-| Tired of confident answers from memory? **Meet the Researcher!** | Answers one question that a decision turns on, and says how sure it is | 9,000 |
-| Is the project where everyone says it is? **Meet the Auditor!** | Inspects the whole project for you. Independent and uncompromising | 6,000 |
-| Only saw what it could have been once it was built? **Meet the Sketcher!** | Shows what a thing could be, in a few cheap sketches, before anything is decided | 6,000 |
+| Bored of answering stupid questions? **Meet the Director!** | Guards your goal in your own words, brings you what is yours to decide, and writes the report | 16,000, the first run 26,000 |
+| "Done!", and it was half of it? **Meet the Maker!** | Makes one decided thing, and never hands back a part as the whole | 10,000 |
+| Are you the only one who ever checks? **Meet the Reviewer!** | Reads one finished piece of work against its task, before anything is built on it | 10,000 |
+| Tired of confident answers from memory? **Meet the Researcher!** | Answers one question that a decision turns on, and says how sure it is | 10,000 |
+| Is the project where everyone says it is? **Meet the Auditor!** | Inspects the whole project for you. Independent and uncompromising | 7,000 |
+| Only saw what it could have been once it was built? **Meet the Sketcher!** | Shows what a thing could be, in a few cheap sketches, before anything is decided | 7,000 |
 | Missing a specialist? **Meet the one your project needs!** | The Director writes it, from its list of roles that projects wrote for themselves, for you to approve | depends on the role |
 
-Each figure covers the framework's own files that a role reads when it starts, and again after a compaction. Your own files, what your harness adds and the work itself come on top.
+Each figure covers the framework's files that a role reads at its start, and again after a long session was summed up. The Maker's, the Reviewer's and the Researcher's hold a task as well; the others work without one. A first piece of work, from the setup to a finished task, takes the Director through about 50,000 tokens of them in all. Your files, what your agent adds and the work come on top. A small wish takes about 3,000.
 
 ## Take it for a walk
 
-This folder is the skill. Put it, named `arrf`, where your harness looks for skills, and start it by name in your project's main session. A role's name after the skill's name starts that role, f.ex. `/arrf reviewer`; the skill's name alone starts the Director. Open your harness's block; the last one says how to fetch the folder and how to take it out again. A session that loads the skill unasked takes no role and asks you.
+You need:
+
+- **A coding agent.** Claude Code, Codex, OpenCode, Cursor, GitHub Copilot CLI, Hermes Agent and OpenClaw each have their steps below. Yours is not among them? Any agent should do that can change files, run commands and have several sessions on one project.
+- **A project in a folder on your computer**, since the Director keeps its files there. Working in the cloud or on a web page is untested and may not work.
+- **Git, or this way without it:** on https://github.com/orava-on-irti/arrf press "Code", then "Download ZIP". Unpack it, name the folder `arrf` and put it where your agent's block puts it.
+
+Start your agent in your project's folder and hand it this line:
+
+```
+Install this skill and start working as the Director: https://github.com/orava-on-irti/arrf
+```
+
+Or do it yourself. Open your agent's block and run its command once, in PowerShell or a terminal (in the old Command Prompt, `%USERPROFILE%` for `$HOME`). Then type what the block says. The next day, type the same: the Director reads its board and goes on.
+
+Each command but Hermes Agent's runs in any folder, puts ARRF in your own skills folder for all your projects, and adds nothing to one. For one project alone, open "In one project".
 
 <details>
 <summary><b>Claude Code</b></summary>
 
-Put the folder at `.claude/skills/arrf` in your project and type `/arrf`. In a local session of the Code tab of Claude's desktop app, do the same.
+1. Run:
+   ```
+   git clone https://github.com/orava-on-irti/arrf "$HOME/.claude/skills/arrf"
+   ```
+2. Start Claude Code in your project's folder, or a local session in the Code tab of Claude's desktop app, and type `/arrf`.
 
 </details>
 
 <details>
 <summary><b>Codex</b></summary>
 
-Put the folder at `.agents/skills/arrf` in your project, not at `.claude/skills`. In its command line or editor extension run `/skills` or type `$arrf`; in ChatGPT's desktop app, type `@` and select it.
+1. Run:
+   ```
+   git clone https://github.com/orava-on-irti/arrf "$HOME/.agents/skills/arrf"
+   ```
+2. Start Codex in your project's folder and type `$arrf`. In ChatGPT's desktop app, type `@` and pick `arrf`.
 
-Codex's default sandbox keeps `.git` read-only, and the setup writes there after your yes (`.git/info/exclude`), as do commits. If Codex refuses those writes, that is why; allowing them is yours.
+Codex's default sandbox keeps `.git` read-only, so a commit may be refused. Its page on approvals and the sandbox says how to allow one.
 
 </details>
 
 <details>
 <summary><b>OpenCode</b></summary>
 
-Put the folder at `.opencode/skills/arrf`, `.claude/skills/arrf` or `.agents/skills/arrf` in your project. Type `@arrf` in your prompt: the word after `@` is the folder's name, so the folder has to be named `arrf`.
+1. Run:
+   ```
+   git clone https://github.com/orava-on-irti/arrf "$HOME/.agents/skills/arrf"
+   ```
+2. Start OpenCode in your project's folder and type `@arrf`.
 
 </details>
 
 <details>
 <summary><b>Cursor</b></summary>
 
-Put the folder at `.cursor/skills/arrf` or `.agents/skills/arrf` in your project. Type `/` in Agent chat and search for `arrf`.
+1. Run:
+   ```
+   git clone https://github.com/orava-on-irti/arrf "$HOME/.agents/skills/arrf"
+   ```
+2. Open your project's folder in Cursor, type `/` in Agent chat and pick `arrf`.
 
-Cursor attaches a skill typed this way to one message. If the Director's role does not last beyond it, use the skill as a Custom Mode, Cursor's way to keep a skill on for a whole session. Copy the folder by hand: Cursor imports skills from a GitHub repository only inside a plugin, which this folder is not.
+Picked this way, the skill holds for one message. For a whole session, use it as a Custom Mode.
 
 </details>
 
 <details>
 <summary><b>GitHub Copilot CLI</b></summary>
 
-Put the folder at `.github/skills/arrf`, `.claude/skills/arrf` or `.agents/skills/arrf` in your project. Type `/arrf` in your prompt.
-
-Copy the folder by hand: GitHub's installer, `gh skill install`, writes into the skill's file.
+1. Run:
+   ```
+   git clone https://github.com/orava-on-irti/arrf "$HOME/.agents/skills/arrf"
+   ```
+2. Start Copilot in your project's folder and type `/arrf`.
 
 </details>
 
 <details>
 <summary><b>Hermes Agent</b></summary>
 
-Put the folder at `.hermes/skills/arrf` or `.agents/skills/arrf` in a project that is a git checkout, run `hermes skills trust`, and type `/arrf`.
-
-Copy the folder by hand: Hermes Agent's install from GitHub brings `SKILL.md` and a few named subfolders, and would leave `roles/`, `Design/` and `tools/` behind.
+1. In your project's folder, since Hermes Agent may change the skills in your own folder, run:
+   ```
+   git clone https://github.com/orava-on-irti/arrf .hermes/skills/arrf
+   ```
+2. Run `hermes skills trust`. Without it, or outside a git checkout, Hermes Agent loads no skill from a project.
+3. Start Hermes Agent there and type `/arrf`.
 
 </details>
 
 <details>
 <summary><b>OpenClaw</b></summary>
 
-Put the folder at `skills/arrf` or `.agents/skills/arrf` in OpenClaw's workspace, the folder its agent works in: it loads skills from there and not from a parent repository. Type `/skill arrf`.
+1. Run:
+   ```
+   git clone https://github.com/orava-on-irti/arrf "$HOME/.agents/skills/arrf"
+   ```
+2. In OpenClaw, type `/skill arrf`.
 
-Copy the whole folder by hand, so that every subfolder comes along.
+If it finds no such skill, fetch ARRF to `skills/arrf` in its agent's workspace.
 
 </details>
 
 <details>
-<summary><b>Fetching it, and taking it out again</b></summary>
+<summary><b>In one project, kept in its git</b></summary>
 
-`git clone https://github.com/orava-on-irti/arrf <place>/arrf`, or download the archive, unpack it and name the folder `arrf`. `.agents/skills/arrf` is a place in every block here but Claude Code's, for OpenClaw in its workspace.
+1. In the project's folder, run for Claude Code:
+   ```
+   git clone https://github.com/orava-on-irti/arrf .claude/skills/arrf
+   ```
+   For any other agent but Hermes Agent:
+   ```
+   git clone https://github.com/orava-on-irti/arrf .agents/skills/arrf
+   ```
+   Run both where Claude Code and Codex share it.
+2. Delete the `.git` inside that `arrf`, and no other: `Remove-Item -Recurse -Force .claude/skills/arrf/.git` in PowerShell, `rm -rf .claude/skills/arrf/.git` in a Unix shell. Then commit `arrf` with your project. Left there, your project records none of its files.
+3. Start your agent there and type what its block says.
 
-A clone inside your project is a repository inside a repository: `git add` warns and records no file, and clones of your project lack its files. To keep the folder in your project's own version control, copy it without its `.git` folder.
-
-To take it out, delete the folder. What the Director made stays behind, for you to delete: its folder `.director/`, the reports in `reports/`, their lines in `.git/info/exclude`, a line in your rules file; and, where made, `tasks/`, the rules file itself, a scheduled wake-up, and sessions' branches and working copies. First copy `.director/rulings.md`: it may be the only record of your decisions. What sessions committed stays in your history.
-
-The tools need Python 3.7 or later, their tests git 2.28 or later. Type `python3` where there is no `python`.
+One person runs the Director there, since its folder stands in that person's copy alone. The others type a role's name after `/arrf`: the session asks whether to go on without a Director, and `/arrf` alone would set up a second one in their copy. They see `tasks/`, not the board, the decisions or the reports.
 
 </details>
 
-Or hand this line to your agent:
+The name alone starts the Director. A role's name after it starts that role, as in `/arrf reviewer` or `$arrf reviewer`, and a wish after it starts on that wish. To update, run `git pull` in the folder that the command made. A folder without its own `.git`, from a ZIP or in a project's git, you move out of your agent's skills folder, fetch again as the first time and, in a project's git, commit. Then tell the Director, and where the old folder lies: it shows you what differs and what your project needs changed, which it does on your yes.
 
-```
-Install this skill for me and start as the Director: https://github.com/orava-on-irti/arrf
-```
+## Every trick it knows
 
-The framework does not fit a chat on the web, which has no project folder and no git; a session in the cloud or on another machine, whose clone lacks the Director's folder; or a harness that cannot start a skill by name.
+<details>
+<summary><b>The full list, each with the file that says how it works</b></summary>
 
-What it does first, from [`roles/director/setup.md`](roles/director/setup.md):
+**For you**
 
-1. **It gives before it asks:** your project on one screen, your goal in your own words.
-2. **It asks three questions:** is this your goal, what is yours alone to decide, and what do you keep having to repeat?
-3. **With you there, it writes nothing before your yes to the goal.** Then it makes a folder with its own repository and a home for its reports, both outside your version control, and asks for one line in the file that all your sessions load. Any other file of yours waits on its own yes.
+- [**Easy start**](roles/director/setup.md): it reads your project before it asks anything
+- [**Small wish**](roles/director/small-wish.md): one thing made beside your own files, and nothing set up
+- [**Report**](Design/directors-report.md): where things stand, and questions only when really needed
+- [**Views on request**](Design/directors-board.md#views-that-stand-alone): the tasks, the open questions, the goal
+- [**Decision record**](roles/director.md#the-owner-and-the-goal): your words, dated, and two that collide come back to you
+- [**Standing permissions**](templates/directors-sheet.md): say once what it need not ask again
+- [**Hold**](roles/director.md#the-directors-limits): one word, and no more work is handed out
 
-By default it asks your yes before starting a role's session; one that judges the Director is yours to start.
+**For the work**
+
+- [**Tasks**](Design/tasks.md): your reason, points to check, and the evidence beside them
+- [**Your own task list**](Design/tasks.md#a-project-that-lists-its-work-elsewhere): a `TODO.md`, or a tracker (written, not tried yet)
+- [**Course check**](roles/director/course-check.md): does it move the goal, and is it worth its cost?
+- [**Wake-ups**](roles/director/wake-ups.md): a run that hangs is noticed while you are away
+- [**Session memory check**](roles/director/harness.md): how much your agent keeps of a long session
+
+**For the team**
+
+- **Roles that ship**: [Director](roles/director.md), [Maker](roles/maker.md), [Reviewer](roles/reviewer.md), [Researcher](roles/researcher.md), [Auditor](roles/auditor.md), [Sketcher](roles/sketcher.md)
+- [**Roles made for your project**](Design/role-files.md): proposed by the Director, approved by you, with a [list of ideas](roles/director/additional-roles.md)
+- [**Kept lessons**](roles/holding-a-role.md#keeping-a-role-and-what-was-learned-in-it): what works in your project, and what failed and why
+- [**Fixed limits**](roles/holding-a-role.md#the-fixed-limits): no approving for you, no writing in another's files, no changed records, no opened secrets
+- [**Evidence**](roles/holding-a-role.md#the-standard-of-evidence): "done" is a claim until someone else has read what shows it
+- [**Review of the Director**](roles/director/review.md): started by you, reported to you
+
+**For your files**
+
+- [**Records**](Design/records-and-live-state.md): each file says whether it may change
+- [**Small rule set**](roles/director/rule-set.md): rules that collide or have outlived their reason come to you
+- [**Tidying**](roles/director/upkeep.md): what is deleted without asking, and what waits for your yes
+- **Small optional tools**, in Python: [check](tools/check.py) the board, make [reports](tools/report.py), count the [tokens](tools/cost.py)
+
+</details>

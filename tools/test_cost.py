@@ -69,6 +69,13 @@ class Situations(Folder):
         self.assertIn("templates/tasks-roster.md", self.files("director", "start"))
         self.assertNotIn("templates/tasks-roster.md", self.files("maker", "everything"))
 
+    def test_the_notes_are_the_directors_alone(self):
+        self.write("roles/director.md", ROLE % ("director", "Director", ""))
+        self.write("roles/maker.md", ROLE % ("maker", "Maker", ""))
+        self.write("templates/directors-notes.md", "n" * 10)
+        self.assertIn("templates/directors-notes.md", self.files("director", "start"))
+        self.assertNotIn("templates/directors-notes.md", self.files("maker", "everything"))
+
     def test_everything_holds_the_first_start(self):
         self.write("roles/director.md", ROLE % ("director", "Director", ""))
         self.write("roles/director/setup.md", "u" * 10)
@@ -87,6 +94,8 @@ class Situations(Folder):
         self.write("roles/director/setup.md", "u" * 10)
         self.assertIn("templates/directors-board.md", self.files("director", "start"))
         self.assertIn("roles/director/setup.md", self.files("director", "first start"))
+        self.write("roles/director/harness.md", "h" * 10)
+        self.assertIn("roles/director/harness.md", self.files("director", "first start"))
 
     def test_another_role_has_no_first_start(self):
         self.write("roles/maker.md", ROLE % ("maker", "Maker", ""))

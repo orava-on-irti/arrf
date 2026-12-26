@@ -5,6 +5,7 @@
 import datetime as dt
 import io
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -29,7 +30,8 @@ def text(name, previous=None, body="## Next\n\n1. More work.\n", kind=None, date
 class Home(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
-        self.home = os.path.join(os.path.realpath(self._tmp.name), "reports")
+        self.root = os.path.realpath(self._tmp.name)
+        self.home = os.path.join(self.root, ".arrf", "reports")
 
     def tearDown(self):
         self._tmp.cleanup()
@@ -235,8 +237,12 @@ class Archive(Home):
 
 
 class Commands(Home):
+    def setUp(self):
+        super().setUp()
+        os.makedirs(os.path.dirname(self.home))
+
     def test_the_exit_code_says_whether_something_was_found(self):
-        root = os.path.dirname(self.home)
+        root = self.root
         self.assertEqual(report.main(["--root", root, "check"]), 1)
         self.assertEqual(report.main(["--root", root, "new", "status", "first"]), 0)
         name = report.standing(self.home)[0]
@@ -245,6 +251,24 @@ class Commands(Home):
         self.assertEqual(report.main(["--root", root, "list"]), 0)
         self.assertEqual(report.main(["--root", root, "archive"]), 0)
         self.assertEqual(report.main(["--root", root, "new", "status", "Bad Slug"]), 1)
+
+    def test_the_first_report_goes_into_the_frameworks_folder(self):
+        self.write(os.path.join(self.root, "reports", "coverage.md"), "# The project's own\n")
+        self.assertEqual(report.main(["--root", self.root, "new", "status", "first"]), 0)
+        self.assertEqual(len(report.standing(self.home)), 1)
+        self.assertEqual(os.listdir(os.path.join(self.root, "reports")), ["coverage.md"])
+
+    def test_the_same_options_as_the_checks_name_another_home(self):
+        self.write(os.path.join(self.root, "lead", "reports", A), text(A))
+        self.write(os.path.join(self.root, "shown", B), text(B))
+        for where, code in (([], 1), (["--folder", "lead"], 0), (["--reports", "shown"], 0)):
+            self.assertEqual(report.main(["--root", self.root] + where + ["check"]), code)
+
+    def test_no_report_is_made_where_the_folder_does_not_stand(self):
+        shutil.rmtree(os.path.join(self.root, ".arrf"))
+        self.assertEqual(report.main(["--root", self.root, "new", "status", "first"]), 1)
+        self.assertEqual(report.main(["--root", self.root, "--reports", "shown", "new", "status", "first"]), 1)
+        self.assertEqual(os.listdir(self.root), [])
 
 
 if __name__ == "__main__":

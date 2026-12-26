@@ -4,18 +4,14 @@ changes: live
 
 # The Director's Board: <project>
 
-<!-- This is the template. Copy it to `.director/board.md` and write in the copy only; nothing is ever written in `templates/`. -->
-<!-- This file is the state: what is true now. It is rewritten in place, and the folder's own version control keeps each earlier version. -->
-<!-- What happened goes to `.director/journal/<YYYY-MM>.md`, which is only added to (`changes: append`). Other sessions write to `.director/inbox.md`, never here. -->
+<!-- What is true now. What happened goes to `journal/<YYYY-MM>.md` beside it, which is only added to. Other sessions write to `inbox.md`. -->
 <!-- The question this file answers: what is lost if this session ends now? A fact that a command can fetch is not kept here. -->
 <!-- One fact stands in one place. No password, key or personal detail. Every time is read from the clock. -->
-<!-- The state is at most 100 lines. Comments stay in the copy and are not counted. -->
-<!-- The rules for the files beside this one, the journal and the cut at the cap stand in `Design/directors-board.md`. -->
+<!-- At most 100 lines, one line for about every 100 characters. Comments stay and are not counted. -->
+<!-- The rules and the cut at the cap: `Design/directors-board.md`. So are the further sections, added when their absence costs something: In force now; Turned down; The owner's warnings; Risks; The weakest part. -->
 <!-- A line that cannot be filled reads "not known". No placeholder is left standing, and none is filled by a guess. -->
 
 ## Holder
-
-<!-- One holder at a time. A session that finds a live holder here asks the owner before it writes. -->
 
 - **Held by:** <session name>, id <session id>, since <YYYY-MM-DD HH:MM>, on the owner's word: "<the owner's words>"
 - **Role file:** `<path>`
@@ -58,10 +54,10 @@ changes: live
 
 ## Lines of work
 
-<!-- The names never change, so a search follows a line across reports. A line names its branch. What the branch holds is read fresh and not kept here. -->
-<!-- States: on course, slipping, blocked, on hold, not started, done. -->
+<!-- The names never change. A line names its branch. -->
+<!-- States: on course, slipping, blocked, ready (made and checked, waits for the owner's yes to land), on hold, not started, done. -->
 <!-- "Checked" is when you last held the row against the project, and against what. A row taken from a message reads "told, not checked". -->
-<!-- At most three lines under a row: the question, the measure, the stop condition. A line that is done and reported leaves the table. -->
+<!-- Under a row stands only what steers it: the question, the measure, the stop condition. A line that is done and reported leaves the table. -->
 
 | Line of work | Held by | State | Now | Next mark | Checked |
 |---|---|---|---|---|---|
@@ -69,12 +65,10 @@ changes: live
 
 ## The owner's words
 
-<!-- Standing rulings stay. A ruling on one line of work stands while the line is open. All rulings are in <the decision record, or `.director/rulings.md`>. -->
-<!-- Never reworded. A ruling that no longer holds keeps its line and gets a line beside it: what replaced it, and when. -->
+<!-- Standing rulings stay. A ruling on one line of work stands while the line is open. All rulings are in <the decision record, or `rulings.md`>. -->
+<!-- A ruling that no longer holds keeps its line and gets a line beside it: what replaced it, and when. -->
 
 - <YYYY-MM-DD HH:MM>, <in the chat, or on which report>, <ruling or remark>, <heard, or passed on by <session>>: "<the owner's words>". Landed: <where>.
-
-<!-- Further sections, each added the first time its absence costs something: In force now; Turned down; The owner's warnings; Risks; The weakest part. What is settled and seldom changes stands on the sheet. The journal entry that adds one says what its absence cost. -->
 
 <!-- A journal entry, added at the end of the month's file, at most 8 lines: -->
 <!-- - <YYYY-MM-DD HH:MM>. <Tag>: was <X>, now <Y>, because <why>. Landed: <where>. -->

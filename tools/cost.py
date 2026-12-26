@@ -12,10 +12,11 @@ The situations, for each file in `roles/` that names a role:
     start        the role file, `roles/holding-a-role.md`, the sheet and what
                  else the role file names as read at every start. Paid at
                  every start and again after each compaction or resume. The
-                 Director's start also holds its board and its roster.
+                 Director's start also holds its notes, its board and its roster.
     with a task  the start, `roles/holding-a-task.md` and the task's file.
     first start  the Director alone, once in a project: the start,
-                 `roles/director/setup.md` and the board's design.
+                 `roles/director/setup.md`, `roles/director/harness.md`
+                 and the board's design.
     everything   with a task, the first start, every file in the role's own
                  folder and every file of the framework that the role file or
                  `roles/holding-a-role.md` names. Files that those files name
@@ -24,8 +25,8 @@ The situations, for each file in `roles/` that names a role:
                  once.
 
 A project's own files are not the framework's, so the templates stand in for
-them: the sheet, the board, the roster and one task, each as it is copied,
-comments and all. A project's own files grow past them.
+them: the sheet, the Director's notes, the board, the roster and one task,
+each as it is copied, comments and all. A project's own files grow past them.
 
 What the count cannot see. The tokens are an estimate: a harness counts with
 its own tokenizer, and the number of characters to a token is told to this
@@ -49,10 +50,12 @@ import sys
 PAGE = "roles/holding-a-role.md"
 TASK_PAGE = "roles/holding-a-task.md"
 SHEET = "templates/directors-sheet.md"
+NOTES = "templates/directors-notes.md"
 BOARD = "templates/directors-board.md"
 ROSTER = "templates/tasks-roster.md"
 TASK = "templates/task.md"
 SETUP = "roles/director/setup.md"
+HARNESS = "roles/director/harness.md"
 BOARD_DESIGN = "Design/directors-board.md"
 NAMED = re.compile(r"`((?:Design|roles|templates|tools)/[\w./-]+\.\w+)`")
 
@@ -126,10 +129,10 @@ def situations(root, role):
         return seen
 
     director = role == "director"
-    start = ["roles/%s.md" % role, PAGE] + at_every_start(root, role) + [SHEET] + ([BOARD, ROSTER] if director else [])
+    start = ["roles/%s.md" % role, PAGE] + at_every_start(root, role) + [SHEET] + ([NOTES, BOARD, ROSTER] if director else [])
     task = start + [TASK_PAGE, TASK]
     rows = [("start", uniq(start)), ("with a task", uniq(task))]
-    first = start + [SETUP, BOARD_DESIGN] if director else []
+    first = start + [SETUP, HARNESS, BOARD_DESIGN] if director else []
     if director:
         rows.append(("first start", uniq(first)))
     everything = task + first + own_folder(root, role) + named(root, "roles/%s.md" % role) + named(root, PAGE)

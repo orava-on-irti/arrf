@@ -1,6 +1,6 @@
 ---
 title: Records and live state
-status: stands; ruled by the owner 2026-12-24
+status: stands
 changes: live
 ---
 
@@ -10,6 +10,8 @@ A project holds two kinds of file. A record says what happened or what was said,
 
 ## The values of the key
 
+The strictest value stands first and the loosest last.
+
 | Value | The file is | What may be done to it |
 |---|---|---|
 | `frozen` | A record that is finished, f.ex. a result or a critique in its writer's words | Nothing. It is read and never written |
@@ -17,11 +19,11 @@ A project holds two kinds of file. A record says what happened or what was said,
 | `rolling` | An `append` file that a cap keeps short, f.ex. a log that holds its 40 newest entries | New text is added at its end, and its oldest entries move to an archive |
 | `live` | Live state, f.ex. a board's state, a design or a task list | It is rewritten in place, and each earlier version can still be read |
 
-Version control keeps the earlier versions of a `live` file that it tracks. A `live` file outside version control needs a copy step of its own.
+Version control keeps the earlier versions of a `live` file that it tracks. A `live` file outside version control needs another way of keeping them, f.ex. dated copies.
 
 A correction to a `frozen` file is a new file that names it. A correction to an `append` or `rolling` file is a new entry at its end that names the entry it corrects.
 
-Three rules hold for the move out of a `rolling` file.
+These rules hold for the move out of a `rolling` file.
 
 1. The frontmatter names the archive in the key `archive`. The archive is an `append` file.
 2. An entry moves whole and unchanged. It is never digested on the way.
@@ -38,20 +40,20 @@ archive: log-archive/
 ---
 ```
 
-1. **A file with no key is `live`.** Where version control does not track it, a session other than its writer leaves it alone.
+1. **A file with no key is `live`.** Where version control does not track such a file, only its writer changes it.
 2. **A folder takes one value.** The folder's index file, f.ex. `index.md`, says it in its body and not in its frontmatter, in one line of this fixed form: `Changes in this folder: frozen`. A project that keeps no index files lists its folders and their values in its rules. This is how a file that cannot hold frontmatter, f.ex. source code or a data table, gets its value.
 3. **The folder's value holds for its subfolders**, until a subfolder's own index says otherwise.
 4. **A file's own key outranks its folder's.**
 5. **A `frozen` folder still takes new files.** Its index file is `live`, since it lists them.
 6. **A template carries the key that its copy takes.** The key speaks of the copy. The template itself is changed by the framework alone, and a project never writes in it.
 
-A file holds one kind. A file that holds both, f.ex. a state and a log under it, is split into two files. The one exception is a quotation: the owner's words on a `live` file are a record wherever they stand, and such a line is kept as written or leaves the file whole.
+A file holds one kind. A file that holds both, f.ex. a state and a log under it, is split into two files. The one exception is a quotation: the owner's words on a `live` file are a record wherever they stand. Such a quotation is kept word for word or taken out as a whole, and is never reworded or cut.
 
 ## Changing a value
 
 A file's writer may make its value stricter at any time, f.ex. `append` to `frozen` when a month closes. A value is made looser on the owner's word alone, and the Director writes the change in its journal with the owner's words.
 
-Two lines may be added above the end of a record, and no others.
+Only these lines may be added to a record anywhere but at the end of an `append` or `rolling` file.
 
 1. The key itself, in a file that has none.
 2. One line at the record's start that says it is replaced or corrected, by which file and when.
@@ -66,7 +68,7 @@ Two lines may be added above the end of a record, and no others.
 The key is a statement and not a lock. Nothing stops a session from writing in a `frozen` file, and the check finds it afterwards. A record that was changed is put right by the session that changed it.
 
 1. The Director finds whose change it was and why, and tells that session.
-2. The session puts back the changed lines and no others, and writes a dated line beside them that says what happened. A change that is the owner's own is left as it is.
+2. The session puts back the changed lines and no others, and writes a dated line beside them that says what happened. A change that the owner made is left as it is.
 3. Every such change is told to the owner as a correction on the next report.
 
-No file is restored whole from version control while it holds a line that no commit holds.
+No file is put back whole from version control while it holds a line that is in no commit, since that line would be lost.

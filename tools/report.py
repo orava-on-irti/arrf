@@ -1,10 +1,20 @@
 #!/usr/bin/env python3
 """Makes and checks the Director's reports (Design/directors-report.md).
 
-    python tools/report.py [--root <root>] [--home reports] new <kind> <slug>
-    python tools/report.py [--root <root>] [--home reports] check [<name>] [--first 45] [--whole 70] [--first-ends "New since the last report"]
-    python tools/report.py [--root <root>] [--home reports] list
-    python tools/report.py [--root <root>] [--home reports] archive [--keep 40] [--down-to 20]
+    python tools/report.py [<where>] new <kind> <slug>
+    python tools/report.py [<where>] check [<name>] [--first 45] [--whole 70] [--first-ends "New since the last report"]
+    python tools/report.py [<where>] list
+    python tools/report.py [<where>] archive [--keep 40] [--down-to 20]
+
+<where> is the same as for `check.py`: `--root <project>`, `--folder .arrf`,
+and `--reports <home>` where the reports are not in that folder's `reports/`.
+
+`new` makes the file with its name and its frontmatter, `kind`, `date`,
+`previous` and `changes: append`, where the folder stands under the root. The
+first report has no key `previous`. It writes one line above the headline of
+each report whose calls still wait:
+    > Replaced by `<the new report's name>`, <YYYY-MM-DD HH:MM>.
+A call is answered when a line under `## Answer` names it, as `call 1` or `1A`.
 
 On `check`:
     name        no report stands, the file is not in the home, or its name does not match
@@ -13,9 +23,16 @@ On `check`:
     size        the first screen or the whole report is over its cap
     open        another report still holds calls that wait
 
+How the size is counted. A heading is one line. A list item, a table row and a
+paragraph are one line for each 100 characters and one for what is left over.
+Not counted are the frontmatter, blank lines, a table's rule (`|---|`), a line
+that starts with `<!--`, the "Replaced by" line and all from `## Answer` on.
+
 What it does not check. Whether the headline says the state, whether every
 claim has a record behind it, and whether a sent report was changed. The
-last is `check.py`'s `append` finding, where version control tracks the home.
+last is `check.py`'s `append` finding, where version control tracks the home,
+as `.arrf/` does with its own. It holds each line from the first
+commit that has it, so a report is committed when it is sent and not before.
 """
 import argparse
 import datetime as dt
@@ -26,7 +43,7 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from check import count, read, split_front
+from check import FOLDER, count, homes, read, split_front
 
 
 NAME = re.compile(r"^(\d{4})-(\d{2})-(\d{2})-(\d{2})(\d{2})-([a-z]+)-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$")
@@ -237,7 +254,8 @@ def archive(home, keep=40, down_to=20):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--root", default=".")
-    p.add_argument("--home", default="reports")
+    p.add_argument("--folder", default=FOLDER)
+    p.add_argument("--reports")
     sub = p.add_subparsers(dest="cmd", required=True)
     pn = sub.add_parser("new")
     pn.add_argument("kind")
@@ -252,8 +270,11 @@ def main(argv=None):
     pa.add_argument("--keep", type=int, default=40)
     pa.add_argument("--down-to", type=int, default=20)
     args = p.parse_args(argv)
-    home = os.path.join(args.root, args.home)
+    home = homes(args.root, args.folder, args.reports)[1]
     if args.cmd == "new":
+        if not os.path.isdir(os.path.join(args.root, args.folder)):
+            print("No report was made: there is no %s in %s. The tool is run in the project's main checkout." % (args.folder, os.path.abspath(args.root)))
+            return 1
         try:
             name, marked = new(home, args.kind, args.slug, dt.datetime.now())
         except ValueError as e:

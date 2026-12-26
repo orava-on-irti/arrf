@@ -1,8 +1,5 @@
-# The Director's working state: the board and its journal. Live, private, read by every working copy.
-.director/
+# ARRF's own files in this project: the Director's board, journal and reports. They hold the owner's words, are read by every working copy and stay local.
+.arrf/
 
 # Reading kept beside the working copy while the framework is developed. Not for publication.
 references/
-
-# The Director's Reports on the framework's own development. They hold their owner's words and stay local.
-reports/
