@@ -37,7 +37,7 @@ Plainly: ARRF! is a folder of text files that an agent session reads as it works
 
 It grew out of five projects, each with a Director leading a team of five to ten roles that the project wrote for itself. One of them can work for a full week with little input from its owner, on its own roles and not the ones here.
 
-Its parts were tested, and the [studies](research/index.md) tell what failed as well. Whether it beats working without it, or with another framework, is not measured yet.
+Its parts were tested, and the [studies](research/index.md) tell what failed as well. Whether it beats working without it, or with another framework, is not measured yet. That comes next on the [roadmap](ROADMAP.md).
 
 What you get:
 
@@ -322,3 +322,7 @@ The name alone starts the Director. A role's name after it starts that role, as 
 - **Small optional tools**, in Python: [check](tools/check.py) the board, make [reports](tools/report.py), count the [tokens](tools/cost.py), [wake](tools/wake.py) a Director whose program has no timer
 
 </details>
+
+## Where it runs next
+
+The [roadmap](ROADMAP.md) says what each coming release is for. Found a problem? [Open an issue](https://github.com/orava-on-irti/arrf/issues).
