@@ -10,20 +10,24 @@ something and 0 when it found nothing.
                           [--version-home VERSION]
 
 On the framework's folder:
-    old        an older home still stands (Design/moving-into-arrf.md)
+    old        an older home still stands (Design/moving-into-arrf.md), and the
+               sheet does not name `.director/` as a folder that stays
 
 On the board (Design/directors-board.md, "The check"):
     size       the state is over its cap, or a journal entry written since the
                last report is over 8 lines
     stale      a line of work was last checked before the last report
-    unlisted   a branch is not merged and the board does not name it
+    unlisted   a branch is not merged, the board does not name it, and the sheet does
+               not name it in backticks as one that stays. A branch that a named
+               one holds whole is left out
     silence    the state has not changed for a day while commits were made
     inbox      the inbox holds lines that were not read
 
 On the `changes` key (Design/records-and-live-state.md, "Who keeps the key"):
     frozen     a `frozen` file changed, or a file left a `frozen` folder
     append     a line above the end of an `append` or `rolling` file changed or
-               went missing, and it is not in the file's archive
+               went missing, and it is not in the file's archive. With the key
+               `newest: first` new entries go on top: a line below changed
     loosened   a value became looser and no journal entry tagged `Ruling`
                names the file
     unguarded  a `live` file has no earlier versions
@@ -518,11 +522,18 @@ def homes(root, folder=FOLDER, reports=None):
     return os.path.join(folder, "roles", "director"), os.path.join(root, reports) if reports else os.path.join(folder, "reports")
 
 
+def sheet_text(ddir):
+    """The sheet without its comments, which speak of what a sheet may hold."""
+    sheet = os.path.join(ddir, "sheet.md")
+    return re.sub(r"<!--.*?-->", "", read(sheet), flags=re.S) if os.path.isfile(sheet) else ""
+
+
 def check_homes(root, ddir, rdir, add):
     old = os.path.join(root, "reports")
     there = [] if os.path.normpath(rdir) == os.path.normpath(old) else [
         (os.path.join(d, n), n) for d, dirs, files in os.walk(old) for n in dirs + files]
-    left = {".director/": os.path.isdir(os.path.join(root, ".director")),
+    # A folder that the sheet names stays where it is, f.ex. as evidence.
+    left = {".director/": os.path.isdir(os.path.join(root, ".director")) and "`.director/`" not in sheet_text(ddir),
             "the Director's own `.git`": os.path.exists(os.path.join(ddir, ".git")),
             # A project's own report may have such a name, and not both keys.
             "reports/": any(os.path.isfile(os.path.join(rdir, n + ".md"))
@@ -602,8 +613,16 @@ def check_board(root, ddir, rdir, cap, now, repos, add, note):
 
     versioned = repos.of(os.path.join(root, "a file"))
     if versioned:
-        for branch in repos.ask(root, "which branches are not merged", "branch", "--format=%(refname:short)", "--no-merged", "HEAD").split():
-            if branch not in body:
+        stays, about = sheet_text(ddir), "which branches are not merged"
+        branches = repos.ask(root, about, "branch", "--format=%(refname:short)", "--no-merged", "HEAD").split()
+        named = [b for b in branches if b in body or "`%s`" % b in stays]
+        inside = set()
+        if len(named) < len(branches):
+            # A branch that a named one holds whole is no work of its own.
+            for b in named:
+                inside.update(repos.ask(root, about, "branch", "--format=%(refname:short)", "--merged", "refs/heads/" + b).split())
+        for branch in branches:
+            if branch not in named and branch not in inside:
                 add("unlisted", branch, "the branch is not merged and the board does not name it")
 
     age = now - dt.datetime.fromtimestamp(os.path.getmtime(board))
@@ -637,14 +656,24 @@ def walk(root, framework=None):
             yield os.path.join(folder, name)
 
 
-def compare(value, base, work, archive_lines):
+TOP_ENTRY = re.compile(r"(#{2,}|[-*]|\d+\.) ")
+
+
+def grew_on_top(old, new):
+    """Whether one block came in above the first entry and nothing else changed."""
+    first = next((i for i, line in enumerate(old) if TOP_ENTRY.match(line)), len(old))
+    grown = len(new) - len(old)
+    return grown >= 0 and any(new[:i] == old[:i] and new[i + grown:] == old[i:] for i in range(first + 1))
+
+
+def compare(value, base, work, archive_lines, on_top=False):
     """None when the record stands as it was, else what changed."""
     old, new = body_lines(base), body_lines(work)
     # One line may stand at a record's start: that it is replaced or corrected.
     for cand in (new, new[1:]):
         if value == "frozen" and cand == old:
             return None
-        if value == "append" and cand[:len(old)] == old:
+        if value == "append" and (grew_on_top(old, cand) if on_top else cand[:len(old)] == old):
             return None
         if value == "rolling" and all(l in cand or l in archive_lines for l in old):
             it = iter(cand)
@@ -694,11 +723,15 @@ def check_keys(root, ddir, repos, add, note):
     def where(path):
         return os.path.relpath(path, root).replace(os.sep, "/")
 
+    rules = {}
+
     def folder_rule(path):
-        d = os.path.dirname(path)
-        while d not in folders and len(d) > len(root):
-            d = os.path.dirname(d)
-        return folders.get(d)
+        first = d = os.path.dirname(path)
+        if first not in rules:
+            while d not in folders and len(d) > len(root):
+                d = os.path.dirname(d)
+            rules[first] = folders.get(d)
+        return rules[first]
 
     repos.wanted = [path for path in files if path in own or folder_rule(path)]
     guarded = 0
@@ -761,14 +794,15 @@ def check_keys(root, ddir, repos, add, note):
         guarded += 1
         keys = split_front(read(path))[0] if source == path else {}
         archive = archive_of(path, keys) if value == "rolling" else set()
+        on_top = str(keys.get("newest", "")).strip() == "first"
         # A line is held from the commit that first holds it. A later commit
         # that keeps the record becomes the new ground. One that breaks it is
         # passed over, so a record that was put right again is not named.
         for commit in repos.since(top, start, rel):
             text = repos.show(top, commit, rel)
-            if text is not None and compare(value, base, text, archive) is None:
+            if text is not None and compare(value, base, text, archive, on_top) is None:
                 base = text
-        what = compare(value, base, read(path), archive)
+        what = compare(value, base, read(path), archive, on_top)
         if what:
             add("frozen" if value == "frozen" else "append", where(path), what)
 
@@ -785,7 +819,7 @@ def check_keys(root, ddir, repos, add, note):
             if rel and not os.path.exists(os.path.join(top, rel)):
                 add("frozen", rel, "the file left a folder whose records are %s" % value)
 
-    note("records held against version control: %d" % guarded)
+    note("files whose history may not change: %d, compared with their commits" % guarded)
 
 
 # ---- running
@@ -810,7 +844,7 @@ def check_version(root, repos, add, note, name=None):
         if value is not None:
             said.append((rel, str(value).strip()))
     if number is None:
-        note("version: no home" + ("; a version is said in " + ", ".join(r for r, _ in said) if said else ""))
+        note("version number: not checked, since no file %s stands" % name + ("; a version is said in " + ", ".join(r for r, _ in said) if said else ""))
         return
     note("version: %s" % (short(number) or "empty"))
     for rel, value in said:

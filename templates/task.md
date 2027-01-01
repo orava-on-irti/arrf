@@ -1,5 +1,6 @@
 ---
 opened:
+release:
 changes: live
 ---
 
@@ -10,13 +11,14 @@ What a holder does: `roles/holding-a-task.md`. What stands under "Done when" and
 <!-- This is the template. Copy it to `tasks/<name>.md` and write in the copy only. The design: `Design/tasks.md`. The line under the heading stays in the copy. -->
 <!-- The file name is the task's name and does not change: lowercase words joined by hyphens that name the thing that is made. -->
 <!-- `opened`: the date, who opened the task and what they read. Empty while the task is a draft. Who holds the task stands in the roster and not here. -->
+<!-- `release`: the release or stage that the task is due for, as the board's "Ahead" names it. Empty while nobody has placed the task. The line goes where the project plans none. -->
 <!-- The holder reads the page whole at every start, so it is short and leaves nothing to guess. Evidence is one line a point. The comments are taken out of the copy as it is filled in. -->
 
 ## Why
 
 > <The owner's words that the task rests on, uncut, with their date and what they answered. Second thoughts and corrections belong to them. Nothing private where others can read the page.>
 
-<What the goal gains by this, in short.>
+<The words of the goal that this serves, with their place, and what the goal gains by it. What the project's design already says on the matter, as a link, or that nothing was found.>
 
 Written <YYYY-MM-DD> by <role>, on <whose word, with its date>. <Part of `<name>.md`, or follows `<name>.md`, where it does.>
 

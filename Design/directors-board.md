@@ -108,13 +108,7 @@ A journal entry that the check names as too long stays as it is, and it is named
 
 ## Starting a board
 
-`roles/director/setup.md` holds what comes before these steps: the Director makes sure that no other live session holds the role, and has the owner's yes to the goal.
-
-1. The Director copies `templates/directors-board.md` to `.arrf/roles/director/board.md`, keeps `.arrf/` out of the project's version control by a line in the file `info/exclude` of the project's git, which needs no commit, and starts version control inside `.arrf/`. It starts the month's journal file, the inbox and, where the project has no decision record, `rulings.md`, each with its `changes` key and a first line that says how it is kept. A board that already stands elsewhere is left as it was and is named in the first journal entry.
-2. It reads in the project's records what is on hold and what is already approved.
-3. It fills the lines of work from version control, the task system and the live sessions. Each row's "Checked" column says what the row was read from.
-4. It gathers the standing rulings and the rulings on open work from the project's records, quoted from their home only, and links the rest.
-5. It writes the first journal entry: that the role was taken, what the board was built from and what could not be filled.
+`roles/director/setup.md` says how a board is started, under this same heading.
 
 ## Testing a board
 

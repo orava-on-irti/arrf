@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/arrf-logo.svg" width="72" height="72" alt="The ARRF! logo: the head of a tan dog with brown ears hanging down, above a red tie.">
+  <img src="assets/arrf-logo.svg" width="72" height="72" alt="The ARRF! logo: the head of a tan dog with brown ears hanging down and heavy eyelids, above a red tie.">
 </p>
 
 <h1 align="center">ARRF!</h1>
@@ -9,8 +9,9 @@
 </p>
 
 <p align="center">
+  <a href="https://arrf.onirti.fi"><img src="https://img.shields.io/badge/home-arrf.onirti.fi-d5392d" alt="Home page: arrf.onirti.fi"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-1f6f78" alt="Licence: MIT"></a>
-  <a href="VERSION"><img src="https://img.shields.io/badge/version-0.1.0-1f6f78" alt="Version: 0.1.0"></a>
+  <a href="VERSION"><img src="https://img.shields.io/badge/version-0.1.1-1f6f78" alt="Version: 0.1.1"></a>
   <img src="https://img.shields.io/badge/python-optional-1f6f78" alt="Python: optional">
 </p>
 
@@ -24,9 +25,19 @@
 
 It wears a tie. It herds your agents, keeps your goal in your own words, and barks only when something is yours to decide. When you come back, one report is waiting. You answer `1B`, and off it goes again.
 
-Plainly: ARRF! is a folder of text files that an agent session reads as it works: a file for each role, and a few optional small tools. Version 0.1.0, free under the MIT licence.
+**Throw it a project.** Start your coding agent in your project's folder and hand it this line:
+
+```
+Install this skill and start working as the Director: https://github.com/orava-on-irti/arrf
+```
+
+It reads your project and asks you one thing: what is this for? Good to know first: it [eats tokens](#what-it-eats-in-tokens) while you are away, and you use it [at your own risk](#take-it-for-a-walk). Rather install it yourself? [Here are the steps](#take-it-for-a-walk) for each agent.
+
+Plainly: ARRF! is a folder of text files that an agent session reads as it works: a file for each role, and a few optional small tools. Version 0.1.1, free under the MIT licence.
 
 It grew out of five projects, each with a Director leading a team of five to ten roles that the project wrote for itself. One of them can work for a full week with little input from its owner, on its own roles and not the ones here.
+
+Its parts were tested, and the [studies](research/index.md) tell what failed as well. Whether it beats working without it, or with another framework, is not measured yet.
 
 What you get:
 
@@ -101,8 +112,8 @@ By default every call waits for you; whatever you allow, a choice that cannot be
 ## What it does first
 
 1. **It reads your project and shows you what it found, before it asks anything.** On one screen: what the project is, your goal as your files hold it, and what work is open.
-2. **Then it asks, one question at a time:** is this your goal, what stays yours alone to decide, and what do you keep having to repeat? With the second comes a short numbered list of what it could do without asking each time: answer "all" or the numbers you allow, and nothing else counts as a yes.
-3. **With you there, it writes nothing before your yes to the goal; if you leave, it starts anyway and leaves your own branch as it was.** Say so when you leave: not every agent has a timer that lets it notice. After your yes it makes its one folder, and no other file of yours changes without a yes. Left alone, it makes that folder and works on the goal as it read it, on a branch or, without git, in a folder of its own. Nothing leaves your project.
+2. **Then it asks one thing: what is this for?** It gives its own reading first, so a plain yes may do. After your answer it tells you what it starts with and what you will hear next, and goes to work. Anything else it asks only when the work first needs it.
+3. **With you there, it writes nothing before your yes to the goal; if you leave, it starts anyway and leaves your own branch as it was.** Say so when you leave: not every agent has a timer that lets it notice. After your yes it makes its one folder and builds on a branch of its own, and nothing reaches your own branch without another yes. Without git it asks before it changes a file of yours. Left alone, it makes that folder and works on the goal as it read it, on a branch or, without git, in a folder of its own. Nothing leaves your project.
 
 Then ask it what it is good for: it shows you on your own project.
 
@@ -120,7 +131,7 @@ your-project/
       <role>/             what each role learned and made here, and any role made for this project
     reports/              its reports to you
   tasks/                  shared in git, only on your yes
-  CLAUDE.md or AGENTS.md  one line, on your yes: this project has a Director
+  CLAUDE.md or AGENTS.md  one short section, on your yes: what a Director is
 ```
 
 `.arrf/` is in this copy alone: your git does not back it up, and no file of yours changes to keep it out.
@@ -129,7 +140,7 @@ your-project/
 
 **[Easy to take out](Design/taking-arrf-out.md):**
 
-1. Tell the Director: it stops its sessions and what wakes it, and on your yes takes its line out of your rules file.
+1. Tell the Director: it stops its sessions and what wakes it, and on your yes takes the ARRF section out of your rules file.
 2. Move `.arrf/` out of your project, whole. It keeps all its records together, and you delete it when you like.
 3. Delete the folder `arrf` that the setup made, unless another project uses it, and commit if your git held it.
 
@@ -142,10 +153,10 @@ your-project/
 
 | Sound familiar? | What it takes off your hands | Tokens at each start, about |
 |---|---|---|
-| Bored of answering stupid questions? **Meet the Director!** | Guards your goal in your own words, brings you what is yours to decide, and writes the report | 16,000, the first run 26,000 |
+| Bored of answering stupid questions? **Meet the Director!** | Guards your goal in your own words, brings you what is yours to decide, and writes the report | 17,000, the first run 27,000 |
 | "Done!", and it was half of it? **Meet the Maker!** | Makes one decided thing, and never hands back a part as the whole | 10,000 |
-| Are you the only one who ever checks? **Meet the Reviewer!** | Reads one finished piece of work against its task, before anything is built on it | 10,000 |
-| Tired of confident answers from memory? **Meet the Researcher!** | Answers one question that a decision turns on, and says how sure it is | 10,000 |
+| Are you the only one who ever checks? **Meet the Reviewer!** | Reads one finished piece of work against its task, before anything is built on it | 11,000 |
+| Tired of confident answers from memory? **Meet the Researcher!** | Answers one question that a decision turns on, and says how sure it is | 12,000 |
 | Is the project where everyone says it is? **Meet the Auditor!** | Inspects the whole project for you. Independent and uncompromising | 7,000 |
 | Only saw what it could have been once it was built? **Meet the Sketcher!** | Shows what a thing could be, in a few cheap sketches, before anything is decided | 7,000 |
 | Missing a specialist? **Meet the one your project needs!** | The Director writes it, from its list of roles that projects wrote for themselves, for you to approve | depends on the role |
@@ -160,13 +171,9 @@ You need:
 - **A project in a folder on your computer**, since the Director keeps its files there. Working in the cloud or on a web page is untested and may not work.
 - **Git, or this way without it:** on https://github.com/orava-on-irti/arrf press "Code", then "Download ZIP". Unpack it, name the folder `arrf` and put it where your agent's block puts it.
 
-Start your agent in your project's folder and hand it this line:
+> **You use it at your own risk.** ARRF! comes with no warranty, and its makers are not liable for damage: the [licence](LICENSE) says so in full. Its rules are instructions to an AI agent, and an agent can get them wrong. Keep your agent's permission prompts on, and keep a copy elsewhere of whatever you cannot afford to lose. And for god's sake, install git.
 
-```
-Install this skill and start working as the Director: https://github.com/orava-on-irti/arrf
-```
-
-Or do it yourself. Open your agent's block and run its command once, in PowerShell or a terminal (in the old Command Prompt, `%USERPROFILE%` for `$HOME`). Then type what the block says. The next day, type the same: the Director reads its board and goes on.
+The line at the top of this page has your agent do all of it. To do it yourself, open your agent's block and run its command once, in PowerShell or a terminal (in the old Command Prompt, `%USERPROFILE%` for `$HOME`). Then type what the block says. The next day, type the same: the Director reads its board and goes on.
 
 Each command but Hermes Agent's runs in any folder, puts ARRF in your own skills folder for all your projects, and adds nothing to one. For one project alone, open "In one project".
 
@@ -273,7 +280,7 @@ One person runs the Director there, since its folder stands in that person's cop
 
 </details>
 
-The name alone starts the Director. A role's name after it starts that role, as in `/arrf reviewer` or `$arrf reviewer`, and a wish after it starts on that wish. To update, run `git pull` in the folder that the command made. A folder without its own `.git`, from a ZIP or in a project's git, you move out of your agent's skills folder, fetch again as the first time and, in a project's git, commit. Then tell the Director, and where the old folder lies: it shows you what differs and what your project needs changed, which it does on your yes.
+The name alone starts the Director. A role's name after it starts that role, as in `/arrf reviewer` or `$arrf reviewer`, and a wish after it starts on that wish. To update, run `git pull` in the folder that the command made. To stay on one version, run `git checkout v0.1.1` there, and `git checkout main` before you update again. A folder without its own `.git`, from a ZIP or in a project's git, you move out of your agent's skills folder, fetch again as the first time and, in a project's git, commit. Then tell the Director, and where the old folder lies: it shows you what differs and what your project needs changed, which it does on your yes.
 
 ## Every trick it knows
 
@@ -312,6 +319,6 @@ The name alone starts the Director. A role's name after it starts that role, as 
 - [**Records**](Design/records-and-live-state.md): each file says whether it may change
 - [**Small rule set**](roles/director/rule-set.md): rules that collide or have outlived their reason come to you
 - [**Tidying**](roles/director/upkeep.md): what is deleted without asking, and what waits for your yes
-- **Small optional tools**, in Python: [check](tools/check.py) the board, make [reports](tools/report.py), count the [tokens](tools/cost.py)
+- **Small optional tools**, in Python: [check](tools/check.py) the board, make [reports](tools/report.py), count the [tokens](tools/cost.py), [wake](tools/wake.py) a Director whose program has no timer
 
 </details>

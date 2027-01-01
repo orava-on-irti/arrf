@@ -80,7 +80,8 @@ class Situations(Folder):
         self.write("roles/director.md", ROLE % ("director", "Director", ""))
         self.write("roles/director/setup.md", "u" * 10)
         self.write("Design/directors-board.md", "d" * 10)
-        self.assertIn("Design/directors-board.md", self.files("director", "first start"))
+        self.assertIn("roles/director/setup.md", self.files("director", "everything"))
+        self.assertNotIn("Design/directors-board.md", self.files("director", "first start"))
         self.assertIn("Design/directors-board.md", self.files("director", "everything"))
 
     def test_a_task_adds_its_page_and_its_file(self):

@@ -15,8 +15,7 @@ The situations, for each file in `roles/` that names a role:
                  Director's start also holds its notes, its board and its roster.
     with a task  the start, `roles/holding-a-task.md` and the task's file.
     first start  the Director alone, once in a project: the start,
-                 `roles/director/setup.md`, `roles/director/harness.md`
-                 and the board's design.
+                 `roles/director/setup.md` and `roles/director/harness.md`.
     everything   with a task, the first start, every file in the role's own
                  folder and every file of the framework that the role file or
                  `roles/holding-a-role.md` names. Files that those files name
@@ -132,10 +131,10 @@ def situations(root, role):
     start = ["roles/%s.md" % role, PAGE] + at_every_start(root, role) + [SHEET] + ([NOTES, BOARD, ROSTER] if director else [])
     task = start + [TASK_PAGE, TASK]
     rows = [("start", uniq(start)), ("with a task", uniq(task))]
-    first = start + [SETUP, HARNESS, BOARD_DESIGN] if director else []
+    first = start + [SETUP, HARNESS] if director else []
     if director:
         rows.append(("first start", uniq(first)))
-    everything = task + first + own_folder(root, role) + named(root, "roles/%s.md" % role) + named(root, PAGE)
+    everything = task + first + ([BOARD_DESIGN] if director else []) + own_folder(root, role) + named(root, "roles/%s.md" % role) + named(root, PAGE)
     rows.append(("everything", uniq(everything)))
     return rows
 

@@ -14,7 +14,7 @@ changes: live
 | What may be decided while the owner is away, and from what time? | What is the Director's own to decide. Every call waits. The Director builds on its own reading meanwhile, apart from the project's main line, with each guess marked. | default |
 | What does the owner want to see before the building begins? | A cheap form of the whole, before its parts are built. | default |
 | When is a report due? | When the owner returns, when they ask, and when a call blocks the work. | default |
-| How often does a fresh session review the Director? | At every tenth report, since the one who steers is the last to see the drift, and before a new holder takes the role. | default |
+| How often does a fresh session review the Director? | After a release or another long stretch of work, since the one who steers is the last to see the drift, and before a new holder takes the role. The Director tells the owner when it is due. | default |
 
 ## What wakes the Director
 

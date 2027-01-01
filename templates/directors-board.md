@@ -14,7 +14,7 @@ changes: live
 ## Holder
 
 - **Held by:** <session name>, id <session id>, since <YYYY-MM-DD HH:MM>, on the owner's word: "<the owner's words>"
-- **Role file:** `<path>`
+- **Read again after a compaction, before anything else:** `<path of the role file>`, `<path of roles/holding-a-role.md>`, the sheet and the notes
 
 ## The goal
 
@@ -22,11 +22,14 @@ changes: live
 <!-- With no goal: write "The project has no stated goal" and ask for it as the first call of the first report. -->
 
 > "<the goal, as the owner wrote it>"
-> <the owner>, <YYYY-MM-DD>, from <its home or the message>
+> The owner, <YYYY-MM-DD>, from <its home or the message>
 
 **What it is for:** <the purpose behind those words, as the owner said yes to it, with the date>. Or: not asked yet.
 
 **Measure:** <a figure: now, at the last report, at the start>. Or: judged by <whom>, last on <date>. Or: not measured since <date>.
+
+<!-- The Director proposes the plan and the owner says yes to it. The line goes where the project plans nothing ahead. -->
+**Ahead:** <the next release or stage>: <what it is for>, <when, if the owner named a time>. Then <the one after it>: <what it is for>. The owner's yes: <date>, or proposed. Which task is due for which stands in the task.
 
 ## In flight
 
@@ -45,7 +48,7 @@ changes: live
 
 ## Owed
 
-<!-- A promise you made, a promise made to you, a thing not to touch until a named event, a fact not to tell a named session. -->
+<!-- A promise you made, a promise made to you, a thing not to touch until a named event, a fact not to tell a named session, a yes of the owner's that holds only until something comes true. The task that ends such a thing is opened on the day of the yes. -->
 <!-- An entry leaves when it is kept or released, with a journal entry. -->
 
 | What | To or from whom | Until |

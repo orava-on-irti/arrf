@@ -59,9 +59,9 @@ A task file is a copy of `templates/task.md`. Its file name is the task's name: 
 |---|---|
 | `opened` | A key: the date the task was opened, who opened it and what they read. Empty while the task is a draft |
 | `changes` | A key: `live`, and `frozen` from the task's end |
-| `release` | A key, only where the project works toward releases: the release that the task is due for. Empty while the task is not placed |
+| `release` | A key, only where the project works toward releases or stages: the one that the task is due for. Empty while the task is not placed |
 | The heading | The task in one sentence that stands alone in a listing |
-| Why | The owner's words that the task rests on, uncut, with second thoughts and corrections; what the goal gains, who wrote the task, when, and on whose word. The task that it is part of or follows, by name |
+| Why | The owner's words that the task rests on, uncut, with second thoughts and corrections; what the goal gains, in the goal's own words; what the project's design already says on the matter, as a link; who wrote the task, when, and on whose word. The task that it is part of or follows, by name |
 | Done when | A list of points, each with a tick box. A point names something a reader can check: a command and its result, a file that exists, the owner's word. Where others will build on the work, or a mistake in it would cost much, a point names a checker who is neither the holder nor the writer. For a Maker's work the checker is a Reviewer |
 | Limits | The files that the work cannot do without, what is not part of the task, what must not change, the files that the work changes, the time allowed, and the point at which the holder stops and reports. Each is written only where the task needs it |
 | Where it stands | What is finished, what comes next and where the files are, short enough to take in at a glance. It is replaced each time and never added to |
@@ -142,7 +142,7 @@ An ended task is never changed and never deleted. A tick that later work made un
 
 ### Starting the list
 
-1. Where the project's work is listed is settled in the first talk of the setup, or asked when work is first decided. The answer stands on the sheet.
+1. Where the project's work is listed is read from the project's files, or asked when work is decided beyond what the Director started with. The answer stands on the sheet.
 2. Where the project keeps no list of its own and the owner has said yes to the folder, the Director makes `tasks/`, copies `templates/tasks-index.md` to `tasks/index.md` and `templates/tasks-roster.md` to `.arrf/roles/director/roster.md`. The folders for ended tasks are made when the first task moves there.
 3. With the same yes the owner settles whether a session may commit a change that touches only `tasks/` without asking, and whether a session may write its own row in the roster. The answers stand on the sheet, among its standing permissions. Until the owner has said yes, the Director writes the rows.
 4. It writes one task, or one row of small work, for each piece of decided work that the project already has. The rest goes to the ideas.
@@ -179,9 +179,9 @@ A difference that takes away one of the things in the first table is not made, a
 
 ### A project that lists its work elsewhere
 
-Where the project has a list of its own, f.ex. an issue tracker or a board service, that list is the home, and neither `tasks/` nor the roster is made. The sheet's "Homes" says where that list holds each thing of the first table in this file, as the last column of that table shows. A thing that the list cannot hold is kept in a file that the sheet names, or the owner rules that the project works without it.
+Where the project has a list of its own, f.ex. an issue tracker or a board service, that list is the home, and neither `tasks/` nor the roster is made. The sheet's "Homes" says where that list holds each thing of the first table in this file, as the last column of that table shows. Where the list cannot say who holds a thing, f.ex. a folder of task files of the project's own, the roster is made for that alone, and for what comes next. A thing that the list cannot hold is kept in a file that the sheet names, or the owner rules that the project works without it.
 
-A plain list, f.ex. a `TODO.md`, names the work and can hold little else. It stays the home of what is to be done, and the roster is made beside it: a row names the line that a session took, who holds it and what it waits on. A line that needs more than its sentence, f.ex. an end that can be checked, gets a file in `tasks/` once the owner has said yes to that folder, and the line then links the file. When the work has ended, the line is ticked or taken out, as the list does it.
+A plain list, f.ex. a `TODO.md`, names the work and can hold little else. It stays the home of what is to be done, and the roster is made beside it: a row names the line that a session took, who holds it and what it waits on. A line that needs more than its sentence, f.ex. an end that can be checked, gets a file in `tasks/` once the owner has said yes to that folder, and the line then links the file. When the work has ended, the line is ticked or taken out, as the list does it. Where the list itself already says who holds a line and what it waits on, it is the roster too: the sheet's "Homes" says so, and none is made beside it.
 
 The rules hold in any list, by the list's own means: one holder, the take before the work, the evidence at the end, and the writer's reading before a task counts as done. Where the Director cannot reach the list, the owner names who writes there for it, and the board marks as told each row that the Director did not read itself.
 

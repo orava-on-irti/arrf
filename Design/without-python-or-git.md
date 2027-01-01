@@ -14,4 +14,4 @@ Neither has to be installed. Where one is missing, or the owner does not want it
 At the setup of a project without git, this is added.
 
 1. With the first screen the owner is told once, as a fact, what is lost: beyond those copies no earlier state can be read, nothing shows that a record or a ruling was altered, and a session cannot see that the owner is halfway through a file.
-2. The numbered list also offers the change of the project's files for the tasks that are listed, each old file copied first. The yes to `tasks/` covers the files in it.
+2. The message that says what the Director starts with asks for the yes to change the files of that work. The question about the folder `tasks/` also asks for the change of the project's files for the tasks that are listed, each old file copied first. The yes to `tasks/` covers the files in it.

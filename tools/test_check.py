@@ -114,6 +114,24 @@ class TheKey(Project):
         self.write("j.md", "---\nchanges: append\n---\n\n- one\n- two\n- three\n")
         self.assertEqual(self.kinds(), [])
 
+    def test_an_append_file_that_says_newest_first_grows_on_top_alone(self):
+        key = "---\nchanges: append\nnewest: first\n---\n\n"
+        self.write("j.md", key + "# Log\n\nHow it is kept.\n\n## Two\n\ntwo\n\n## One\n\none\n")
+        self.commit()
+        for text, kinds in (
+                ("## Three\n\nthree\n\n## Two\n\ntwo\n\n## One\n\none\n", []),
+                ("## Two\n\ntwo\n\n## Three\n\nthree\n\n## One\n\none\n", ["append"]),
+                ("## Two\n\ntwo\n\n## One\n\none\n\n## Three\n\nthree\n", ["append"]),
+                ("## Three\n\nthree\n\n## Two\n\ntwo, reworded\n\n## One\n\none\n", ["append"]),
+                ("## Two\n\ntwo\n", ["append"])):
+            with self.subTest(text):
+                self.write("j.md", key + "# Log\n\nHow it is kept.\n\n" + text)
+                self.assertEqual(self.kinds(), kinds)
+        self.write("j.md", key + "# Log\n\nHow it is kept.\n\n## Three\n\nthree\n\n## Two\n\ntwo\n\n## One\n\none\n")
+        self.commit()
+        self.write("j.md", key + "# Log\n\nHow it is kept.\n\n## Two\n\ntwo\n\n## One\n\none\n")
+        self.assertEqual(self.kinds(), ["append"])
+
     def test_an_append_file_changed_above_its_end_is_named(self):
         self.write("j.md", "---\nchanges: append\n---\n\n- one\n- two\n")
         self.commit()
@@ -504,7 +522,7 @@ class FromAHook(Project):
                 with self.subTest(top=os.path.relpath(top, self.root), how=how):
                     record = os.path.relpath(os.path.join(top, self.RULINGS), self.root)
                     said = self.said(top, *how)
-                    self.assertNotIn("held against version control: 0", said)
+                    self.assertNotIn("history may not change: 0", said)
                     self.assertIn("Nothing found.", said)
                     self.write(record, self.ALTERED)
                     said = self.said(top, *how)
@@ -634,6 +652,14 @@ class TheHomes(Project):
         self.assertEqual([f[1] for f in self.findings()], ["reports/"])
         os.rename(os.path.join(self.root, "reports"), os.path.join(self.root, ".arrf", "reports"))
         self.assertEqual(self.findings(), [])
+
+    def test_an_old_folder_that_the_sheet_says_stays_is_not_named(self):
+        self.write(".director/board.md", "# Board\n")
+        for line, kinds in (("- `.director/` stays as evidence.", []), ("<!-- So may `.director/`. -->", ["old"])):
+            with self.subTest(line):
+                self.write(".arrf/roles/director/sheet.md", "# Sheet\n\n%s\n" % line)
+                self.commit()
+                self.assertEqual(self.kinds(), kinds)
 
     def test_what_was_left_behind_of_a_moved_report_is_named(self):
         self.write(".arrf/reports/2026-01-02-1000-status-first.md", self.REPORT)
@@ -809,6 +835,32 @@ class TheBoard(Project):
         git(self.root, "checkout", "-q", "main")
         self.assertEqual([(f[0], f[1]) for f in self.findings()], [("unlisted", "side-work")])
 
+    def test_a_branch_that_the_sheet_says_stays_is_not_named(self):
+        self.board()
+        git(self.root, "checkout", "-q", "-b", "side-work")
+        self.write("side.md", "# Side\n")
+        self.commit("side work")
+        git(self.root, "checkout", "-q", "main")
+        for line, kinds in (("- `side-work` stays: a result rests on it.", []), ("- side-work is spoken of here.", ["unlisted"]),
+                            ("- `side-work-2` stays.", ["unlisted"])):
+            with self.subTest(line):
+                self.write(".arrf/roles/director/sheet.md", "---\nchanges: live\n---\n\n# Sheet\n\n## Homes\n\n%s\n" % line)
+                self.assertEqual([k for k in self.kinds() if k != "unguarded"], kinds)
+
+    def test_a_branch_that_a_named_one_holds_whole_is_not_named(self):
+        self.board()
+        git(self.root, "checkout", "-q", "-b", "first-half")
+        self.write("side.md", "# Side\n")
+        self.commit("first half")
+        git(self.root, "checkout", "-q", "-b", "whole-piece")
+        self.write("side.md", "# Side\n\nMore.\n")
+        self.commit("second half")
+        git(self.root, "checkout", "-q", "main")
+        for line, names in (("- `whole-piece` stays.", []), ("- `first-half` stays.", ["whole-piece"])):
+            with self.subTest(line):
+                self.write(".arrf/roles/director/sheet.md", "---\nchanges: live\n---\n\n# Sheet\n\n%s\n" % line)
+                self.assertEqual([f[1] for f in self.findings() if f[0] == "unlisted"], names)
+
     def test_an_inbox_with_lines_is_named(self):
         self.board()
         self.write(".arrf/roles/director/inbox.md", "---\nchanges: live\n---\n\n# Inbox\n\n- 2026-01-03 10:00, Dev: the parser is done.\n")
@@ -835,7 +887,7 @@ class TheVersion(Project):
         self.commit()
         notes, found = check.run(self.root)
         self.assertEqual(found, [])
-        self.assertTrue(any("no home" in n and "a.md" in n for n in notes))
+        self.assertTrue(any("not checked" in n and "a.md" in n for n in notes))
 
     def test_a_home_that_the_check_was_told_and_is_not_there_is_named(self):
         self.write("a.md", "# A\n")

@@ -21,7 +21,11 @@ The strictest value stands first and the loosest last.
 
 Version control keeps the earlier versions of a `live` file that it tracks. A `live` file outside version control needs another way of keeping them, f.ex. dated copies.
 
-A correction to a `frozen` file is a new file that names it. A correction to an `append` or `rolling` file is a new entry at its end that names the entry it corrects.
+A correction to a `frozen` file is a new file that names it. A correction to an `append` or `rolling` file is a new entry, added where new entries go, that names the entry it corrects.
+
+An `append` file that is written newest first says so with a second key, `newest: first`. New text is then added above its first entry, and nothing below is touched.
+
+A log whose old entries are shortened as they age fits neither `append` nor `rolling`. It takes no key, and the project's own rule for it holds. The sheet says how it is kept and where the entries can still be read as they were written, f.ex. at a commit that the log names.
 
 These rules hold for the move out of a `rolling` file.
 
@@ -53,7 +57,7 @@ A file holds one kind. A file that holds both, f.ex. a state and a log under it,
 
 A file's writer may make its value stricter at any time, f.ex. `append` to `frozen` when a month closes. A value is made looser on the owner's word alone, and the Director writes the change in its journal with the owner's words.
 
-Only these lines may be added to a record anywhere but at the end of an `append` or `rolling` file.
+Only these lines may be added to a record anywhere but where new entries of an `append` or `rolling` file go.
 
 1. The key itself, in a file that has none.
 2. One line at the record's start that says it is replaced or corrected, by which file and when.
@@ -62,7 +66,7 @@ Only these lines may be added to a record anywhere but at the end of an `append`
 
 1. **A role sets the key on every file it makes**, when it makes it.
 2. **Every role reads the key before it writes in a file it did not make.**
-3. **At setup the Director lists the project's records**: its logs, its results, its decisions. It proposes a value for each file and folder, and the owner rules.
+3. **When the work first touches a record that the project already had, the Director lists the project's records**: its logs, its results, its decisions. It proposes a value for each file and folder, and the owner rules.
 4. **The script `tools/check.py` holds the keys against version control** before each report. Its help text says what it names and what it cannot see.
 
 The key is a statement and not a lock. Nothing stops a session from writing in a `frozen` file, and the check finds it afterwards. A record that was changed is put right by the session that changed it.

@@ -30,7 +30,7 @@ changes: live
 
 - A merge, except of the main line into a session's own branch, a push and what is hard to undo: the owner's own yes, given directly and not passed on by another session, for the one act or as a standing permission.
 
-<!-- Below it, what else is the owner's alone here, whatever the goal's words seem to decide. Asked in the first talk; nothing below it means not asked yet. -->
+<!-- Below it, what else is the owner's alone here, whatever the goal's words seem to decide. The owner names one at any time; nothing below it means that none was named yet, and never that there is none. -->
 
 ## Standing permissions
 
@@ -46,6 +46,7 @@ changes: live
 
 <!-- The homes that the project's own files do not name, each written before a role needs it: f.ex. the project's checks for the maker. -->
 <!-- And the branch that every session starts from, where sessions work on branches of their own. -->
+<!-- And each branch that stays unmerged on purpose, its name in backticks and why it stays, f.ex. that a result rests on it. The check then leaves it out. So does an older folder `.director/` that stays as evidence. -->
 <!-- And each thing that carries a version number: the home of its number, and its keeper where that is not the Director. -->
 
 ## Working agreements

@@ -1,32 +1,32 @@
 ---
 name: arrf
-description: Starts the Director of a project, or another role of the ARRF framework of agent roles. It is used only when the owner asks for it by its name.
+description: Starts the Director of a project, or another role from the ARRF framework of agent roles. Used only when the owner asks for it by name.
 disable-model-invocation: true
 ---
 
 # ARRF: a session takes a role in a project
 
-This file is read by a session whose owner asked for it: by the skill's name, or by the line that installs it and says which role to take. A session that came upon it in any other way takes no role and asks the owner what is wanted.
+Read this file if the owner asked for it, either by the skill's name or with the installation line that says which role to take. If you found it in any other way, don't take a role. Ask the owner what they want.
 
-By starting the skill the owner also asks for the agents that these files call for, f.ex. a fresh reader who checks a result. How a session for another role is started stands in `roles/director.md` and in the Director's Notes.
+By starting the skill, the owner also asks for the agents that these files call for, for example a fresh reader who checks a result. `roles/director.md` and the Director's Notes explain how to start a session for another role.
 
-The folder that this file stands in is the framework's folder. The framework's files are named by their path inside it: `roles/`, `Design/`, `templates/` and `tools/`. Whatever else stands in this folder, f.ex. its `README.md`, is the framework's own and says nothing of the project. The project is the folder that the session works in. Nothing is written in this folder.
+The framework's folder is the folder that contains this file. The framework's files are named by their path inside it: `roles/`, `Design/`, `templates/` and `tools/`. Anything else in this folder, such as its `README.md`, is about the framework itself and says nothing about the project. The project is the folder that the session works in. Don't write anything in the framework's folder.
 
-What the owner wrote after the skill's name says which role is taken.
+The words that the owner wrote after the skill's name determine the role. If the owner wrote nothing after it, take the Director's role without asking which role is meant.
 
-1. **Words that ask for one small thing.** A single sitting finishes it, nothing in the words says that it will grow, and ARRF has not been set up in the project. ARRF has been set up where the Director's Sheet stands, `.arrf/roles/director/sheet.md` or one in an old `.director/`, in the folder that the session works in, in the project's main checkout, or where the project's rules file says that `.arrf/` is. The session follows `roles/director/small-wish.md`. The session takes no role and reads no role file.
-2. **Nothing, or `director`, or any other words that name no role and say what the owner wants.** The session takes the Director's role. Such words are the owner's first message to it.
-   1. The session reads `roles/director.md` and `roles/holding-a-role.md` whole.
-   2. The session settles first: is this installation new here or an update, and what does the project need migrated? The sheet, where `roles/holding-a-role.md` says it is or in an old `.director/`, names the version that the project works by, and `VERSION` the one installed. An old `.director/` is moved, and a sheet with no `notes.md` beside it is split, as `Design/moving-into-arrf.md` says. The owner hears what is needed, and nothing is migrated before their yes.
-   3. Where ARRF has not been set up, it follows `roles/director/setup.md`. A project that has a Director's file or a board of its own make follows `roles/director/running-project.md` first: nothing is started beside them.
-   4. Where it has been set up, the project has had a Director. The session reads the sheet and starts as `roles/director.md` says a Director starts. Before it writes, it looks for another live session that holds the role in this project. If it finds one, it asks the owner. A session of another project is none.
-3. **The name of a role, f.ex. `reviewer`.** Its file stands in `roles/`, or is the project's own: `.arrf/roles/<name>/<name>.md`, or in another home that the sheet names. The session takes that role as "Taking a role" in `roles/holding-a-role.md` says. What else the owner wrote is its task or its question.
-   1. A session that already holds a role, or that made the work it would judge, takes none, and tells the owner that the role needs a session of its own.
-   2. A sheet in an old `.director/` is read there until the Director has moved it. Where none stands, the session says so and asks whether to go on without a Director. On a yes the owner does for this session what the Director would do, and the session makes no folder of the Director's.
-4. **One word that is no role's name.** The session asks the owner which role is meant, and lists the role files.
+1. **Words that ask for one small thing.** This applies if the work can be finished in a single sitting, nothing in the words says that it will grow, and ARRF has not been set up in the project. ARRF has been set up if the Director's Sheet exists. Look for `.arrf/roles/director/sheet.md`, or a sheet in an old `.director/`, in the folder that the session works in, in the project's main checkout, or where the project's rules file says that `.arrf/` is. Follow `roles/director/small-wish.md`. Don't take a role or read a role file.
+2. **Nothing, or `director`, or any other words that name no role and say what the owner wants.** Take the Director's role. Treat such words as the owner's first message to you.
+   1. Read all of `roles/director.md` and `roles/holding-a-role.md`.
+   2. First, find out whether this installation is new here or an update, and what needs to be migrated in the project. The sheet names the version that the project uses. It is in the place given by `roles/holding-a-role.md` or in an old `.director/`. `VERSION` names the installed version. Tell the owner what is needed, and don't migrate anything before they say yes. After that yes, move an old `.director/`, and split a sheet that has no `notes.md` beside it, as described in `Design/moving-into-arrf.md`. To update, follow the instructions at the top of `CHANGES.md`, starting from the sheet's version. If a new rule allows more than the old one did, follow the old one until the owner says yes.
+   3. If ARRF has not been set up, follow `roles/director/setup.md`. If the project already has its own kind of Director's file or board, follow `roles/director/running-project.md` first, and don't start anything beside them.
+   4. If ARRF has been set up, the project has already had a Director. Read the sheet and start as `roles/director.md` describes. Before you write anything, check whether another live session has the role in this project. If you find one, ask the owner. Ignore sessions from other projects.
+3. **The name of a role, for example `reviewer`.** Its file is in `roles/`. If it is the project's own role, its file is `.arrf/roles/<name>/<name>.md` or in another home that the sheet names. Take that role as described under "Taking a role" in `roles/holding-a-role.md`. Anything else the owner wrote is your task or question. In the Director's folder, write only in the inbox and in your own row of the roster.
+   1. If you already have a role, or if you made the work that you would be judging, don't take the role. Tell the owner that it needs a session of its own.
+   2. If the sheet is in an old `.director/`, read it there until the Director has moved it. If there is no sheet, say so and ask whether to continue without a Director. If the owner says yes, the owner does for this session what the Director would do. Don't create a Director's folder.
+4. **One word that is not the name of a role.** Ask the owner which role they mean, and list the role files.
 
-A tool is run from the project's main checkout by its path in this folder, f.ex. `python <this folder>/tools/check.py`, or with `python3` where the machine has no command `python`. Each tool's help text says what it takes.
+Run tools from the project's main checkout, using their path in this folder, for example `python <this folder>/tools/check.py`. Use `python3` if the machine has no `python` command. Each tool's help text lists its arguments.
 
-Neither Python nor git has to be installed: `Design/without-python-or-git.md`. How the framework is taken out again: `Design/taking-arrf-out.md`.
+Neither Python nor git has to be installed: see `Design/without-python-or-git.md`. To remove the framework, see `Design/taking-arrf-out.md`.
 
-The role files rule from here on. Where this file and a role file differ, the role file holds.
+From this point, follow the role files. If this file and a role file differ, follow the role file.
